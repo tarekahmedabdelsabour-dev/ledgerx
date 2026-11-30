@@ -41,9 +41,12 @@ def extend_bootinfo(bootinfo):
 	try:
 		from ledgerx import meet
 
-		bootinfo["ledgerx_meet"] = {"enabled": 1 if (frappe.session.user != "Guest" and meet.enabled()) else 0}
+		bootinfo["ledgerx_meet"] = {
+			"enabled": 1 if (frappe.session.user != "Guest" and meet.enabled()) else 0,
+			"chat": 1 if (frappe.session.user != "Guest" and "raven" in frappe.get_installed_apps()) else 0,
+		}
 	except Exception:
-		bootinfo["ledgerx_meet"] = {"enabled": 0}
+		bootinfo["ledgerx_meet"] = {"enabled": 0, "chat": 0}
 
 	for app in bootinfo.get("app_data") or []:
 		name = app.get("app_name")

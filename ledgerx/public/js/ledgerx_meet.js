@@ -48,6 +48,20 @@
 		document.body.appendChild(b);
 	}
 
+	function chatFab() {
+		if (document.getElementById("lx-chat-fab")) return;
+		var b = document.createElement("button");
+		b.id = "lx-chat-fab";
+		b.type = "button";
+		b.title = __("Chat");
+		b.setAttribute("aria-label", __("Chat"));
+		b.style.cssText = "position:fixed;bottom:128px;inset-inline-end:20px;z-index:10000;width:44px;height:44px;border-radius:50%;border:0;cursor:pointer;padding:0;" +
+			"background:#1D4ED8;box-shadow:0 4px 14px rgba(7,26,58,.3);display:flex;align-items:center;justify-content:center";
+		b.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>';
+		b.onclick = function () { window.open("/raven", "_blank"); };
+		document.body.appendChild(b);
+	}
+
 	var tries = 0;
 	var wait = setInterval(function () {
 		if (++tries > 120) return clearInterval(wait);
@@ -57,5 +71,6 @@
 		frappe.realtime.on("ledgerx_call", ring);
 		frappe.realtime.on("ledgerx_meet_declined", function (d) { frappe.show_alert({ message: __("{0} declined", [d.user]), indicator: "orange" }, 6); });
 		fab();
+		if (frappe.boot.ledgerx_meet.chat) chatFab();
 	}, 500);
 })();
