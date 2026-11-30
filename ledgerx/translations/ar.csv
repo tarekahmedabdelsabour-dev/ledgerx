@@ -689,3 +689,58 @@ The invoice must be submitted,يجب أن تكون الفاتورة معتمدة
 A credit note already exists for this invoice,يوجد إشعار دائن لهذه الفاتورة بالفعل
 {0} must be between {1} and {2} percent,يجب أن تكون {0} بين {1} و{2} بالمئة
 The document is {0},المستند {0}
+Calls and Meetings,المكالمات والاجتماعات
+Calls and meetings,المكالمات والاجتماعات
+Incoming call,مكالمة واردة
+Meeting invitation,دعوة لاجتماع
+{0} is calling you,{0} يتصل بك
+{0} invited you to a meeting,{0} دعاك إلى اجتماع
+Join,انضمام
+Decline,رفض
+{0} declined,{0} رفض
+New call or meeting,مكالمة أو اجتماع جديد
+Title (optional),العنوان (اختياري)
+Mode,النوع
+Audio,صوت
+Video,فيديو
+Schedule for (optional),جدولة في (اختياري)
+Add people,إضافة أشخاص
+Start,ابدأ
+Choose at least one person,اختر شخصًا واحدًا على الأقل
+One person is a call. Two or more is a group meeting. Leave the time empty to start now.,شخص واحد مكالمة. شخصان أو أكثر اجتماع جماعي. اترك الوقت فارغًا للبدء الآن.
+Meeting scheduled. The people were notified.,تمت جدولة الاجتماع وتم إشعار المدعوين.
+No calls or meetings yet.,لا توجد مكالمات أو اجتماعات بعد.
+End,إنهاء
+Invite,دعوة
+{0} invited,تمت دعوة {0}
+Live,مباشر
+Scheduled,مجدول
+Ended,انتهى
+Cancelled,ملغي
+Call,مكالمة
+Meeting,اجتماع
+LedgerX Meeting,اجتماع
+LedgerX Meet Settings,إعدادات المكالمات والاجتماعات
+LedgerX Meeting Participant,مشارك في الاجتماع
+Enable Calls and Meetings,تفعيل المكالمات والاجتماعات
+Jitsi Server,خادم Jitsi
+Maximum People per Meeting,أقصى عدد أشخاص في الاجتماع
+Scheduled For,مجدول في
+Related DocType,نوع المستند المرتبط
+Related Document,المستند المرتبط
+Participants,المشاركون
+Response,الرد
+Invited,مدعو
+Joined,انضم
+Host,المضيف
+Calls and meetings are turned off,المكالمات والاجتماعات متوقفة
+Please log in,من فضلك سجّل الدخول
+A meeting can have at most {0} people,الاجتماع يتسع لـ {0} أشخاص كحد أقصى
+The scheduled time is in the past,الوقت المجدول في الماضي
+You are not invited to this meeting,أنت غير مدعو لهذا الاجتماع
+This meeting has ended,انتهى هذا الاجتماع
+The host has not started this meeting yet,المضيف لم يبدأ هذا الاجتماع بعد
+Only the host can end this meeting,المضيف فقط يمكنه إنهاء الاجتماع
+Only the host can add people,المضيف فقط يمكنه إضافة أشخاص
+{0} invited you to: {1},{0} دعاك إلى: {1}
+{0} starts soon,{0} يبدأ قريبًا

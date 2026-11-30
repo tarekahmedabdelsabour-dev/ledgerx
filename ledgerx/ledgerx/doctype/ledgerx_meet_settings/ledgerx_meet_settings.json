@@ -1,0 +1,50 @@
+{
+ "doctype": "DocType",
+ "module": "LedgerX",
+ "engine": "InnoDB",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "name": "LedgerX Meet Settings",
+ "issingle": 1,
+ "field_order": [
+  "enabled",
+  "jitsi_domain",
+  "max_people",
+  "note"
+ ],
+ "fields": [
+  {
+   "fieldname": "enabled",
+   "label": "Enable Calls and Meetings",
+   "fieldtype": "Check",
+   "default": "1"
+  },
+  {
+   "fieldname": "jitsi_domain",
+   "label": "Jitsi Server",
+   "fieldtype": "Data",
+   "default": "meet.jit.si",
+   "description": "Domain only, for example meet.jit.si or meet.yourcompany.com. A self-hosted server is recommended for real use."
+  },
+  {
+   "fieldname": "max_people",
+   "label": "Maximum People per Meeting",
+   "fieldtype": "Int",
+   "default": "25"
+  },
+  {
+   "fieldname": "note",
+   "fieldtype": "HTML",
+   "options": "<p class='text-muted'>Each call or meeting gets a random room name that only the invited people receive. Anyone who has the room link can join, so do not share it outside the company.</p>"
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1
+  }
+ ]
+}

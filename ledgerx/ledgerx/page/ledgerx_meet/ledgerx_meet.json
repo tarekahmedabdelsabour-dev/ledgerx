@@ -1,0 +1,19 @@
+{
+ "creation": "2026-11-30 07:00:00.000000",
+ "docstatus": 0,
+ "doctype": "Page",
+ "icon": "phone",
+ "idx": 0,
+ "modified": "2026-11-30 07:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "LedgerX",
+ "name": "ledgerx-meet",
+ "owner": "Administrator",
+ "page_name": "ledgerx-meet",
+ "roles": [
+  {"role": "System User"}
+ ],
+ "standard": "Yes",
+ "system_page": 0,
+ "title": "Calls and Meetings"
+}

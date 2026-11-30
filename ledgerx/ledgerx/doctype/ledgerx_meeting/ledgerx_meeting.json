@@ -1,0 +1,151 @@
+{
+ "doctype": "DocType",
+ "module": "LedgerX",
+ "engine": "InnoDB",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "name": "LedgerX Meeting",
+ "autoname": "format:MEET-{YYYY}-{#####}",
+ "title_field": "title",
+ "track_changes": 1,
+ "field_order": [
+  "title",
+  "kind",
+  "mode",
+  "status",
+  "host",
+  "scheduled_for",
+  "column_break_1",
+  "room",
+  "started_at",
+  "ended_at",
+  "reminded",
+  "reference_doctype",
+  "reference_name",
+  "section_people",
+  "participants"
+ ],
+ "fields": [
+  {
+   "fieldname": "title",
+   "label": "Title",
+   "fieldtype": "Data",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "kind",
+   "label": "Type",
+   "fieldtype": "Select",
+   "options": "Call\nMeeting",
+   "default": "Meeting",
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "mode",
+   "label": "Mode",
+   "fieldtype": "Select",
+   "options": "Video\nAudio",
+   "default": "Video",
+   "read_only": 1
+  },
+  {
+   "fieldname": "status",
+   "label": "Status",
+   "fieldtype": "Select",
+   "options": "Scheduled\nLive\nEnded\nCancelled",
+   "default": "Live",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "host",
+   "label": "Host",
+   "fieldtype": "Link",
+   "options": "User",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "scheduled_for",
+   "label": "Scheduled For",
+   "fieldtype": "Datetime",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "room",
+   "label": "Room",
+   "fieldtype": "Data",
+   "read_only": 1,
+   "unique": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "started_at",
+   "label": "Started At",
+   "fieldtype": "Datetime",
+   "read_only": 1
+  },
+  {
+   "fieldname": "ended_at",
+   "label": "Ended At",
+   "fieldtype": "Datetime",
+   "read_only": 1
+  },
+  {
+   "fieldname": "reference_doctype",
+   "label": "Related DocType",
+   "fieldtype": "Link",
+   "options": "DocType",
+   "read_only": 1
+  },
+  {
+   "fieldname": "reference_name",
+   "label": "Related Document",
+   "fieldtype": "Dynamic Link",
+   "options": "reference_doctype",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_people",
+   "label": "People",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "participants",
+   "label": "Participants",
+   "fieldtype": "Table",
+   "options": "LedgerX Meeting Participant",
+   "read_only": 1
+  },
+  {
+   "fieldname": "reminded",
+   "label": "Reminded",
+   "fieldtype": "Check",
+   "hidden": 1,
+   "read_only": 1,
+   "default": "0"
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System User",
+   "read": 1,
+   "report": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "report": 1,
+   "delete": 1
+  }
+ ]
+}

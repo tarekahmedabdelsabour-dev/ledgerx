@@ -1,0 +1,35 @@
+{
+ "doctype": "DocType",
+ "module": "LedgerX",
+ "engine": "InnoDB",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "name": "LedgerX Meeting Participant",
+ "istable": 1,
+ "editable_grid": 1,
+ "field_order": [
+  "user",
+  "response"
+ ],
+ "fields": [
+  {
+   "fieldname": "user",
+   "label": "User",
+   "fieldtype": "Link",
+   "options": "User",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "response",
+   "label": "Response",
+   "fieldtype": "Select",
+   "options": "Invited\nJoined\nDeclined",
+   "default": "Invited",
+   "in_list_view": 1,
+   "read_only": 1
+  }
+ ],
+ "permissions": []
+}

@@ -32,6 +32,7 @@ app_include_js = [
 	f"/assets/ledgerx/js/ledgerx_excel.js?v={app_version}",
 	f"/assets/ledgerx/js/ledgerx_lang.js?v={app_version}",
 	f"/assets/ledgerx/js/ledgerx_ai.js?v={app_version}",
+	f"/assets/ledgerx/js/ledgerx_meet.js?v={app_version}",
 ]
 
 # Item barcodes: label printing on the Item form and list.
@@ -56,7 +57,10 @@ after_migrate = "ledgerx.install.after_migrate"
 
 # No explanation videos anywhere: ERPNext's own Video doctypes are closed for every user.
 # (Onboarding video links are emptied in install.remove_videos; the player is switched off in ledgerx.js.)
+permission_query_conditions = {"LedgerX Meeting": "ledgerx.meet.query_conditions"}
+scheduler_events = {"cron": {"*/5 * * * *": ["ledgerx.meet.remind_scheduled"]}}
 has_permission = {
+	"LedgerX Meeting": "ledgerx.meet.has_permission",
 	"Video": "ledgerx.permissions.deny",
 	"Video Settings": "ledgerx.permissions.deny",
 }

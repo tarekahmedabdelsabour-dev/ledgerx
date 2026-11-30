@@ -9,6 +9,8 @@ declares for itself (ERPNext's "E", HRMS's own mark, ...). This hook runs after 
 Nothing here lists apps one by one: any app installed later gets the LedgerX logo automatically.
 """
 
+import frappe
+
 BRAND = "LedgerX"
 MARK = "/assets/ledgerx/images/ledgerx-mark.svg"
 
@@ -35,6 +37,13 @@ def extend_bootinfo(bootinfo):
 		excel_compat.patch()  # catches modules imported after start-up
 	except Exception:
 		pass
+
+	try:
+		from ledgerx import meet
+
+		bootinfo["ledgerx_meet"] = {"enabled": 1 if (frappe.session.user != "Guest" and meet.enabled()) else 0}
+	except Exception:
+		bootinfo["ledgerx_meet"] = {"enabled": 0}
 
 	for app in bootinfo.get("app_data") or []:
 		name = app.get("app_name")

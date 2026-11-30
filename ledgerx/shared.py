@@ -5,6 +5,7 @@ Import from a module app as:  from ledgerx import shared
 Nothing here changes what the apps do today: each helper is the same code the apps already repeat.
 frappe is imported inside the functions that need it, so the pure helpers can be unit-tested without a site.
 """
+import re
 
 
 def pct_ok(value, low=0.0, high=100.0):
@@ -119,3 +120,7 @@ def reverse_journal(journal_entry, remark):
 	doc.insert(ignore_permissions=True)
 	doc.submit()
 	return doc.name
+
+
+# A bare host name (optionally with a port): what the call server setting may hold
+DOMAIN_RE = re.compile(r"^(?=.{1,253}$)([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}(:\d{1,5})?$", re.I)

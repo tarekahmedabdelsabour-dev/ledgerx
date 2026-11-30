@@ -30,3 +30,10 @@ def test_run_each_isolates_failures(monkeypatch):
 	done, failed = shared.run_each([1, 2, 3], fn, "Job")
 	assert done == [1, 3] and failed == [2]
 	assert events == ["commit", "rollback", ("log", "Job: 2"), "commit"]
+
+
+def test_meet_domain_check():
+	for ok in ("meet.jit.si", "meet.example.com", "meet.example.com:8443"):
+		assert shared.DOMAIN_RE.match(ok), ok
+	for bad in ("javascript:alert(1)", "evil.com/path", "a b.com", "localhost", "x.com#a"):
+		assert not shared.DOMAIN_RE.match(bad), bad
