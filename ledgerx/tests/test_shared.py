@@ -45,3 +45,4 @@ def test_raven_bar_inject():
 	assert raven_bar.is_raven_path("/raven/general") and not raven_bar.is_raven_path("/ravens")
 	assert b"ledgerx_raven.js" in raven_bar.inject(b"<body>x</body>")
 	assert raven_bar.inject(b"no body here") == b"no body here"
+
