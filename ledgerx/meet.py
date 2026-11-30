@@ -306,8 +306,8 @@ def query_conditions(user=None):
 def has_permission(doc, ptype=None, user=None, **kwargs):
 	user = user or frappe.session.user
 	if user == "Administrator" or "System Manager" in frappe.get_roles(user):
-		return None
-	return None if (doc.host == user or any(p.user == user for p in doc.get("participants") or [])) else False
+		return True  # Frappe 16 treats None as a denial; True = no objection
+	return doc.host == user or any(p.user == user for p in doc.get("participants") or [])
 
 
 def remind_scheduled():
