@@ -11,7 +11,7 @@
  "owner": "Administrator",
  "page_name": "ledgerx-meet",
  "roles": [
-  {"role": "System User"}
+  {"role": "Desk User"}
  ],
  "standard": "Yes",
  "system_page": 0,
