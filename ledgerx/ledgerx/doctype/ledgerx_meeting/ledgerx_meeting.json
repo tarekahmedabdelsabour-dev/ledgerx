@@ -137,7 +137,7 @@
  ],
  "permissions": [
   {
-   "role": "System User",
+   "role": "Desk User",
    "read": 1,
    "report": 1
   },
