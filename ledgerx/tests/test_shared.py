@@ -37,3 +37,11 @@ def test_meet_domain_check():
 		assert shared.DOMAIN_RE.match(ok), ok
 	for bad in ("javascript:alert(1)", "evil.com/path", "a b.com", "localhost", "x.com#a"):
 		assert not shared.DOMAIN_RE.match(bad), bad
+
+
+def test_raven_bar_inject():
+	from ledgerx import raven_bar
+
+	assert raven_bar.is_raven_path("/raven/general") and not raven_bar.is_raven_path("/ravens")
+	assert b"ledgerx_raven.js" in raven_bar.inject(b"<body>x</body>")
+	assert raven_bar.inject(b"no body here") == b"no body here"

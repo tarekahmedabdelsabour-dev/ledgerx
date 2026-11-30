@@ -68,5 +68,6 @@ has_permission = {
 # The CRM app (/crm) is a separate single-page app, so its branding is injected into its HTML response.
 after_request = [
 	"ledgerx.crm_branding.after_request",
+	"ledgerx.raven_bar.after_request",
 	"ledgerx.html_branding.after_request",
 ]
