@@ -52,6 +52,28 @@ def after_migrate():
 	ensure_employee_documents()
 	apply_print_style()
 	remove_videos()
+	fix_page_roles()
+
+
+# Pages whose permission role was once wrong. Frappe only writes a Page's roles when the page is first created, so an old
+# site keeps the old row after an update: this fixes it on every migrate (idempotent, never aborts the migrate).
+PAGE_ROLE_FIXES = {"ledgerx-meet": ("System User", "Desk User")}
+
+
+def fix_page_roles():
+	try:
+		for page, (bad, good) in PAGE_ROLE_FIXES.items():
+			if not frappe.db.exists("Page", page):
+				continue
+			if frappe.db.exists("Has Role", {"parenttype": "Page", "parent": page, "role": bad}):
+				if frappe.db.exists("Has Role", {"parenttype": "Page", "parent": page, "role": good}):
+					frappe.db.delete("Has Role", {"parenttype": "Page", "parent": page, "role": bad})
+				else:
+					frappe.db.set_value("Has Role", {"parenttype": "Page", "parent": page, "role": bad}, "role", good)
+		frappe.db.commit()
+	except Exception:
+		frappe.db.rollback()
+		frappe.log_error(title="ledgerx: could not fix page roles")
 
 
 EMPLOYEE_DOC_TYPES = [

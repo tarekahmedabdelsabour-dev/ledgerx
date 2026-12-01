@@ -42,7 +42,7 @@ def barcode_summary(item_group=None):
 	return {"total": total, "missing": missing}
 
 
-@frappe.whitelist()
+@frappe.whitelist(methods=["POST"])
 def generate_barcodes(item_group=None, limit=500, dry_run=1):
 	"""Gives each sales item without a barcode a new in-store EAN-13. dry_run=1 only shows what would happen."""
 	frappe.only_for(("Stock Manager", "System Manager"))
