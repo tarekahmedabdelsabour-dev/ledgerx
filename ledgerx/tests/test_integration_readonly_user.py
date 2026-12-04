@@ -41,6 +41,13 @@ except Exception:  # frappe < 16 or no bench
 
 import test_audit_whitelist_writes as audit  # noqa: E402
 
+try:
+	import pytest
+
+	pytestmark = pytest.mark.skipif(frappe is None or not getattr(frappe, "local", None) or not getattr(frappe.local, "site", None), reason="needs a bench site (run with bench run-tests)")
+except ImportError:
+	pass
+
 MODULE = os.environ.get("LEDGERX_TEST_MODULE", "ledgerx_hospital")
 USER = "lx_readonly_probe@example.com"
 
