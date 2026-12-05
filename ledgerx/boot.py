@@ -64,3 +64,30 @@ def extend_bootinfo(bootinfo):
 		icon = APP_ICONS.get(ic.get("app"))
 		if icon and ic.get("app") not in KEEP_LOGO_APPS and (ic.get("icon_type") == "App" or not ic.get("parent_icon")):
 			ic["logo_url"] = f"/assets/ledgerx/images/apps/{icon}.svg?v=1.9.28"
+
+	_add_insights_tile(bootinfo)
+
+
+def _add_insights_tile(bootinfo):
+	"""Frappe drops a plain link tile unless it leads to a workspace sidebar, so Insights (a separate
+	app with its own /insights page) never reaches the home grid by itself. Add its tile here, after
+	Frappe's own filtering, for users who can actually open Insights."""
+	try:
+		if "desktop_icons" not in bootinfo or frappe.session.user == "Guest":
+			return
+		if "insights" not in frappe.get_installed_apps():
+			return
+		allowed = {"System Manager", "Insights Admin", "Insights User"}
+		if not allowed.intersection(frappe.get_roles()):
+			return
+		icons = bootinfo["desktop_icons"] or []
+		if any((i.get("label") == "Insights") for i in icons):
+			return
+		icons.append(frappe._dict(
+			label="Insights", link="/insights", link_type="External", icon_type="Link",
+			logo_url=MARK, hidden=0, standard=0, idx=9999, name="Insights", parent_icon=None,
+		))
+		bootinfo["desktop_icons"] = icons
+	except Exception:
+		pass
+
