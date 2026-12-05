@@ -747,3 +747,485 @@ Only the host can add people,المضيف فقط يمكنه إضافة أشخا�
 Chat,المحادثة
 Supervisor,المشرف
 Manager,المدير
+Agent,وكيل
+Agents,الوكلاء
+Message is required.,الرسالة مطلوبة.
+Select date,اختر التاريخ
+Upload image,رفع صورة
+Uploading,جارٍ الرفع
+Variables,المتغيرات
+A folder cannot be its own parent,لا يمكن أن يكون المجلد أصلًا لنفسه
+API Configuration,إعدادات واجهة API
+API Key / Bearer Token,مفتاح API / رمز Bearer
+API Password,كلمة مرور API
+API Token,رمز API
+API Username,اسم مستخدم API
+Above average,أعلى من المتوسط
+Action if table exists,الإجراء إذا كان الجدول موجودًا
+Add Data Source,إضافة مصدر بيانات
+Add New Column,إضافة عمود جديد
+Add Operation,إضافة عملية
+Add a new column based on existing columns,أضف عمودًا جديدًا بناءً على أعمدة موجودة
+Aggregation,التجميع
+Aggregation Condition,شرط التجميع
+Alert Created,تم إنشاء التنبيه
+Alert Disabled,تم تعطيل التنبيه
+Alert Enabled,تم تفعيل التنبيه
+Alert Name,اسم التنبيه
+Alert Sent,تم إرسال التنبيه
+Alert Updated,تم تحديث التنبيه
+Alert sent,تم إرسال التنبيه
+Alerts,التنبيهات
+Allow Data Download,السماح بتنزيل البيانات
+Allow Subquery,السماح بالاستعلام الفرعي
+Allow Table Import,السماح باستيراد الجداول
+Allowed Origins,المصادر المسموح بها
+Amber,كهرماني
+Anyone in the organization can view,يمكن لأي شخص في المؤسسة المشاهدة
+Anyone with the link can view,يمكن لأي شخص لديه الرابط المشاهدة
+Append,إلحاق
+Append Only,إلحاق فقط
+Append Rows,إلحاق صفوف
+Append Table,إلحاق جدول
+Append this table with another table or query,ألحق هذا الجدول بجدول أو استعلام آخر
+Apply User Permissions,تطبيق صلاحيات المستخدم
+Apply a custom operation using python script,طبّق عملية مخصصة باستخدام سكربت بايثون
+Are you sure you want to log out?,هل أنت متأكد أنك تريد تسجيل الخروج؟
+Authentication Type,نوع المصادقة
+Auto Execute Query,تنفيذ الاستعلام تلقائيًا
+Automatically arrange cards vertically to fill empty spaces,ترتيب البطاقات رأسيًا تلقائيًا لملء المساحات الفارغة
+Basic Authentication,المصادقة الأساسية
+Before Import Script,سكربت ما قبل الاستيراد
+Below average,أقل من المتوسط
+BigQuery Configuration,إعدادات BigQuery
+BigQuery Dataset ID,معرّف مجموعة بيانات BigQuery
+BigQuery Project ID,معرّف مشروع BigQuery
+BigQuery Service Account Key (JSON),مفتاح حساب خدمة BigQuery (JSON)
+Bottom N percent,أدنى N بالمئة
+Bottom N values,أدنى N قيمة
+Bulk Enqueue,وضع دفعي في الطابور
+Bulk Enqueue Import Job,وضع مهام الاستيراد في الطابور دفعة واحدة
+Bulk Enqueue Progress,تقدم الوضع الدفعي في الطابور
+Cache Query Results For (Minutes),حفظ نتائج الاستعلام مؤقتًا لمدة (دقائق)
+Can Edit,يمكنه التعديل
+Can View,يمكنه المشاهدة
+Cannot delete a folder that is not empty. Move its contents out first.,لا يمكن حذف مجلد غير فارغ. انقل محتوياته أولًا.
+Cardinality,العلاقة العددية
+Check once a day,الفحص مرة يوميًا
+Check once a month,الفحص مرة شهريًا
+Check once a week,الفحص مرة أسبوعيًا
+Check once an hour,الفحص مرة كل ساعة
+Choose Columns,اختر الأعمدة
+"Choose how incremental sync writes rows: <b>Append Only</b> adds new rows, while <b>Update or Insert</b> updates matching keys and inserts new rows.",اختر طريقة كتابة الصفوف في المزامنة التزايدية: <b>إلحاق فقط</b> يضيف صفوفًا جديدة، بينما <b>تحديث أو إدراج</b> يحدّث المفاتيح المطابقة ويُدرج الصفوف الجديدة.
+"Circular query reference detected while building ""{0}""","تم اكتشاف إشارة دائرية بين الاستعلامات أثناء بناء ""{0}"""
+Clear Warehouse Data,مسح بيانات المستودع
+Color Scale,تدرج الألوان
+Comma seperated URLs to whitelist for embedding charts & dashboards,روابط مفصولة بفواصل مسموح بها لتضمين الرسوم واللوحات
+Compact Layout,تخطيط مضغوط
+Connect,اتصال
+Connect to ClickHouse,الاتصال بـ ClickHouse
+Connect to ClickHouse database,الاتصال بقاعدة بيانات ClickHouse
+Connect to DuckDB,الاتصال بـ DuckDB
+Connect to DuckDB database,الاتصال بقاعدة بيانات DuckDB
+Connect to MariaDB,الاتصال بـ MariaDB
+Connect to MariaDB database,الاتصال بقاعدة بيانات MariaDB
+Connect to PostgreSQL,الاتصال بـ PostgreSQL
+Connect to PostgreSQL database,الاتصال بقاعدة بيانات PostgreSQL
+Connection String,سلسلة الاتصال
+Convert to Expression,تحويل إلى تعبير
+Copy JSON,نسخ JSON
+Copy Query,نسخ الاستعلام
+Count of...,عدد...
+Create Alert,إنشاء تنبيه
+Create Measure,إنشاء مقياس
+Create Team,إنشاء فريق
+Cron expression to schedule the script. Note: The scheduler checks for jobs every hour.,تعبير Cron لجدولة السكربت. ملاحظة: يفحص المجدول المهام كل ساعة.
+CumulativeSum,المجموع التراكمي
+Cursor Column,عمود المؤشر
+Custom Condition,شرط مخصص
+Custom Headers,ترويسات مخصصة
+Custom Join Condition,شرط ربط مخصص
+Custom Operation,عملية مخصصة
+Custom headers for API requests (non-sensitive data only),ترويسات مخصصة لطلبات API (بيانات غير حساسة فقط)
+Dashboard Access Updated,تم تحديث صلاحية الوصول إلى اللوحة
+Dashboards shared with you will show up here.,ستظهر هنا اللوحات التي تمت مشاركتها معك.
+Dashboards you open will show up here.,ستظهر هنا اللوحات التي تفتحها.
+Data Backup,نسخة احتياطية للبيانات
+Data Query,استعلام بيانات
+Data Sources,مصادر البيانات
+Data Sources | Insights,مصادر البيانات | التحليلات
+Data Store,مخزن البيانات
+Data Type,نوع البيانات
+Database Name,اسم قاعدة البيانات
+Database Type,نوع قاعدة البيانات
+Date Rules,قواعد التاريخ
+Decimal,عشري
+Demo Data Ready,البيانات التجريبية جاهزة
+Disable Alert,تعطيل التنبيه
+Drill Down,تعمّق في التفاصيل
+Drop Duplicates,حذف المكررات
+Duplicate Chart,تكرار الرسم البياني
+Duplicate Query,تكرار الاستعلام
+Duration (Seconds),المدة (بالثواني)
+Edit Filter,تعديل الفلتر
+Edit Text,تعديل النص
+Empty - Click 'Add Filter' to add a filter,فارغ - اضغط 'إضافة فلتر' لإضافة فلتر
+Empty Folder,مجلد فارغ
+Enable Alert,تفعيل التنبيه
+Enable Data Store,تفعيل مخزن البيانات
+Enable Permissions,تفعيل الصلاحيات
+Enable Stored Procedure Execution,تفعيل تنفيذ الإجراءات المخزنة
+Enqueue,وضع في الطابور
+Enter filename,أدخل اسم الملف
+Enter filter label...,أدخل عنوان الفلتر...
+Enter text,أدخل النص
+Enter the URL of the DuckDB file,أدخل رابط ملف DuckDB
+Enter your text content here...,اكتب النص هنا...
+Execute ({0}),تنفيذ ({0})
+Execution Count,عدد مرات التنفيذ
+Execution Failed,فشل التنفيذ
+Execution Successful,تم التنفيذ بنجاح
+Execution Time (seconds),وقت التنفيذ (بالثواني)
+Export Format,صيغة التصدير
+Export as PNG,تصدير كصورة PNG
+Failed Syncs,عمليات المزامنة الفاشلة
+Failed to format SQL,تعذر تنسيق SQL
+Failed to import table,تعذر استيراد الجدول
+Failed to process uploaded file,تعذرت معالجة الملف المرفوع
+Failed to setup demo data,تعذر إعداد البيانات التجريبية
+Favorites,المفضلة
+Fetched from cache,تم الجلب من الذاكرة المؤقتة
+Fetched in {0}s,تم الجلب في {0} ثانية
+Filename,اسم الملف
+Filter Icon,أيقونة الفلتر
+Filter Rows,تصفية الصفوف
+Filter rows based on columns or expressions,صفِّ الصفوف بناءً على أعمدة أو تعبيرات
+Fiscal Year Start,بداية السنة المالية
+Folder and item must belong to the same workbook,يجب أن ينتمي المجلد والعنصر إلى نفس المصنف
+Folder {0} does not exist,المجلد {0} غير موجود
+Folders can only be nested up to {0} levels deep,يمكن تداخل المجلدات حتى {0} مستويات فقط
+Force Refresh,فرض التحديث
+Force Run,فرض التشغيل
+Foreign Key,مفتاح خارجي
+Foreign Table,الجدول الخارجي
+Foreign Table Label,عنوان الجدول الخارجي
+Format Option,خيار التنسيق
+Format SQL,تنسيق SQL
+Frappe Insights,تحليلات Frappe
+Generated SQL,SQL المُولَّد
+Green-Red,أخضر-أحمر
+Group & Summarize,تجميع وتلخيص
+Group rows by columns and summarize the data,جمّع الصفوف حسب الأعمدة ولخّص البيانات
+HTTP Headers,ترويسات HTTP
+Highlight Cell,تمييز الخلية
+Horizontal,أفقي
+Import Failed,فشل الاستيراد
+Import Job,مهمة استيراد
+Import Query,استيراد استعلام
+Import Table,استيراد جدول
+Import job has been queued,تم وضع مهمة الاستيراد في الطابور
+Import to Warehouse,استيراد إلى المستودع
+Incremental,تزايدي
+India,الهند
+Insights Admin,مدير التحليلات
+Insights Alert,تنبيه التحليلات
+Insights Chart,رسم التحليلات
+Insights Chart v3,رسم التحليلات v3
+Insights Dashboard,لوحة التحليلات
+Insights Dashboard Chart v3,رسم لوحة التحليلات v3
+Insights Dashboard Item,عنصر لوحة التحليلات
+Insights Dashboard v3,لوحة التحليلات v3
+Insights Data Source,مصدر بيانات التحليلات
+Insights Data Source v3,مصدر بيانات التحليلات v3
+Insights Folder,مجلد التحليلات
+Insights Notebook,دفتر التحليلات
+Insights Notebook Page,صفحة دفتر التحليلات
+Insights Query,استعلام التحليلات
+Insights Query Chart,رسم استعلام التحليلات
+Insights Query Column,عمود استعلام التحليلات
+Insights Query Execution Log,سجل تنفيذ استعلام التحليلات
+Insights Query Reference,مرجع استعلام التحليلات
+Insights Query Result,نتيجة استعلام التحليلات
+Insights Query Table,جدول استعلام التحليلات
+Insights Query Transform,تحويل استعلام التحليلات
+Insights Query Variable,متغير استعلام التحليلات
+Insights Query v3,استعلام التحليلات v3
+Insights Resource Permission,صلاحية مورد التحليلات
+Insights Secret Key,المفتاح السري للتحليلات
+Insights Settings,إعدادات التحليلات
+Insights Table,جدول التحليلات
+Insights Table Column,عمود جدول التحليلات
+Insights Table Import,استيراد جدول التحليلات
+Insights Table Import Job,مهمة استيراد جدول التحليلات
+Insights Table Import Log,سجل استيراد جدول التحليلات
+Insights Table Link,رابط جدول التحليلات
+Insights Table Link v3,رابط جدول التحليلات v3
+Insights Table v3,جدول التحليلات v3
+Insights Team,فريق التحليلات
+Insights Team Member,عضو فريق التحليلات
+Insights User,مستخدم التحليلات
+Insights User Invitation,دعوة مستخدم التحليلات
+Insights Workbook,مصنف التحليلات
+Insights Workbook Folder,مجلد مصنف التحليلات
+Integer,عدد صحيح
+Invitation Expired,انتهت صلاحية الدعوة
+Invitation Sent,تم إرسال الدعوة
+Invite User,دعوة مستخدم
+Is Assisted Query,استعلام مساعد
+Is Builder Query,استعلام منشئ
+Is DuckLake,هو DuckLake
+Is Expanded,موسّع
+Is Expression,تعبير
+Is Frappe Database,قاعدة بيانات Frappe
+Is Native Query,استعلام أصلي
+Is Query Based,قائم على استعلام
+Is Saved as Table,محفوظ كجدول
+Is Script Query,استعلام سكربت
+Is Site Database,قاعدة بيانات الموقع
+Join Table,ربط جدول
+Join Telegram Group,انضم إلى مجموعة تيليجرام
+Join this table with another table or query,اربط هذا الجدول بجدول أو استعلام آخر
+Justify,ضبط
+Last Executed On,آخر تنفيذ في
+Last Import Duration,مدة آخر استيراد
+Last Import Rows,صفوف آخر استيراد
+Last Log,آخر سجل
+Last Status,آخر حالة
+Last Sync Bookmark,علامة آخر مزامنة
+Last Synced,آخر مزامنة
+Last synced cursor value (set automatically),قيمة مؤشر آخر مزامنة (تُضبط تلقائيًا)
+Left Column,العمود الأيسر
+Left Table,الجدول الأيسر
+Legacy,قديم
+Linked Charts,الرسوم المرتبطة
+Login to Frappe Cloud,تسجيل الدخول إلى Frappe Cloud
+Long Int,عدد صحيح طويل
+Manage Team,إدارة الفريق
+Manage Workbook Access,إدارة الوصول إلى المصنف
+Mark a dashboard as favorite to see it here.,ضع علامة المفضلة على لوحة لتظهر هنا.
+Mark as Failed,وضع علامة فاشل
+Markdown supported,يدعم Markdown
+Max Execution Time (Seconds),أقصى وقت تنفيذ (ثواني)
+Max Memory Usage,أقصى استخدام للذاكرة
+Max Records To Sync,أقصى عدد سجلات للمزامنة
+Maximum of...,أقصى قيمة لـ...
+Measure Name,اسم المقياس
+Memory Limit (MB),حد الذاكرة (ميجابايت)
+Minimum of...,أدنى قيمة لـ...
+Modified,آخر تعديل
+Move to folder,نقل إلى مجلد
+New Alert,تنبيه جديد
+New Dashboard,لوحة جديدة
+New Data Source,مصدر بيانات جديد
+New Query,استعلام جديد
+New Workbook,مصنف جديد
+No Favorites,لا توجد مفضلات
+No Queries Found,لم يتم العثور على استعلامات
+No Recents,لا توجد عناصر حديثة
+No Tables Found,لم يتم العثور على جداول
+No Tables Stored,لا توجد جداول مخزنة
+No Workbooks,لا توجد مصنفات
+No alerts,لا توجد تنبيهات
+No columns selected,لم يتم اختيار أعمدة
+No data sources to display.,لا توجد مصادر بيانات لعرضها.
+No data sources.,لا توجد مصادر بيانات.
+No folders or dashboards to display.,لا توجد مجلدات أو لوحات لعرضها.
+No folders or workbooks here.,لا توجد مجلدات أو مصنفات هنا.
+No tables found for the selected data source.,لم يتم العثور على جداول لمصدر البيانات المحدد.
+No tables found in the data store.,لم يتم العثور على جداول في مخزن البيانات.
+No teams to display.,لا توجد فرق لعرضها.
+No teams.,لا توجد فرق.
+No users to display.,لا يوجد مستخدمون لعرضهم.
+No users.,لا يوجد مستخدمون.
+No workbooks created,لم يتم إنشاء مصنفات
+No workbooks to display.,لا توجد مصنفات لعرضها.
+Notebook,دفتر
+Nothing here,لا شيء هنا
+Old Name,الاسم القديم
+Onboarding Complete,اكتمل الإعداد الأولي
+Only an Insights Admin can manage workbook folders,فقط مدير التحليلات يمكنه إدارة مجلدات المصنفات
+Open Workbook,فتح المصنف
+Open in Desk,فتح في المكتب
+Overwrite,استبدال
+Parent Folder,المجلد الأصل
+Parquet File,ملف Parquet
+Pending Execution,بانتظار التنفيذ
+Permissions updated,تم تحديث الصلاحيات
+Persistent state storage for the script,تخزين حالة دائم للسكربت
+Pick Starting Data,اختر بيانات البداية
+Pivot,جدول محوري
+Please select a data source first,يرجى اختيار مصدر بيانات أولًا
+Please wait while we refresh the tables from your data source,يرجى الانتظار أثناء تحديث الجداول من مصدر بياناتك
+Position & Size,الموضع والحجم
+Primary Key,المفتاح الأساسي
+Primary Key Column,عمود المفتاح الأساسي
+Public Key,المفتاح العام
+Queries,الاستعلامات
+Query Lineage,سلسلة الاستعلام
+Query Result Limit,حد نتائج الاستعلام
+Quick Actions,إجراءات سريعة
+Ranking Condition,شرط الترتيب
+Ranking Rules,قواعد الترتيب
+Red-Green,أحمر-أخضر
+Referenced Query,الاستعلام المُشار إليه
+Referencing Queries,الاستعلامات المُشيرة
+Refresh Preview,تحديث المعاينة
+Refresh Stored Tables,تحديث الجداول المخزنة
+Refresh Tables,تحديث الجداول
+Refreshing Tables,جارٍ تحديث الجداول
+Remove Sort,إزالة الترتيب
+Reset Options,إعادة ضبط الخيارات
+Resolve Locations,تحديد المواقع
+Resource Type,نوع المورد
+Result Row Count,عدد صفوف النتيجة
+Results,النتائج
+Results Row Count,عدد صفوف النتائج
+Right Column,العمود الأيمن
+Right Table,الجدول الأيمن
+Row Limit,حد الصفوف
+Row Size (KB),حجم الصف (كيلوبايت)
+Rows,الصفوف
+Rows Imported,الصفوف المستوردة
+Rule Type,نوع القاعدة
+Run,تشغيل
+Run {0} of {1},التشغيل {0} من {1}
+Sample data and workbook have been set up successfully,تم إعداد البيانات التجريبية والمصنف بنجاح
+Sample data with workbook has been set up successfully,تم إعداد البيانات التجريبية مع المصنف بنجاح
+Save Variables,حفظ المتغيرات
+Schedule (Cron),الجدولة (Cron)
+Schema,المخطط
+Script Log,سجل السكربت
+Search by Title,بحث بالعنوان
+Search by name,بحث بالاسم
+Search by title,بحث بالعنوان
+Search nodes…,بحث في العقد…
+Search nodes\u2026,بحث في العقد…
+Secrets,الأسرار
+Select Charts,اختر الرسوم
+Select Columns to Add,اختر الأعمدة المراد إضافتها
+Select Join Type,اختر نوع الربط
+Select Source,اختر المصدر
+Select Table,اختر جدولًا
+Select a column,اختر عمودًا
+Select a data source,اختر مصدر بيانات
+Select a table or query to start building your query,اختر جدولًا أو استعلامًا لبدء بناء استعلامك
+Select an operation,اختر عملية
+Select operator...,اختر العامل...
+Send Alert,إرسال التنبيه
+Send Invitation,إرسال الدعوة
+Send Test Alert,إرسال تنبيه تجريبي
+Send alert when,أرسل التنبيه عندما
+Sending Alert...,جارٍ إرسال التنبيه...
+Set Insights v2 as default,جعل التحليلات v2 هي الافتراضية
+Set up alerts to get notified when a condition is met,أعدّ تنبيهات لتصلك إشعارات عند تحقق شرط معين
+Setup Alert,إعداد تنبيه
+Setup Demo Data,إعداد بيانات تجريبية
+Setup Failed,فشل الإعداد
+Share Chart,مشاركة الرسم
+Share Dashboard,مشاركة اللوحة
+Share Link,رابط المشاركة
+Show Percentage,إظهار النسبة المئوية
+Show or hide columns from the table,إظهار أو إخفاء أعمدة الجدول
+Site Database,قاعدة بيانات الموقع
+Specific people can view,أشخاص محددون يمكنهم المشاهدة
+Spreading column values into separate columns,توزيع قيم العمود على أعمدة منفصلة
+Stable key used to identify the latest version of each logical row during incremental upserts.,مفتاح ثابت يحدد أحدث إصدار لكل صف منطقي أثناء التحديث التزايدي.
+Start importing rows from this datetime onward (used on first sync only),ابدأ استيراد الصفوف من هذا التاريخ والوقت فصاعدًا (يُستخدم في أول مزامنة فقط)
+Starting...,جارٍ البدء...
+State (JSON),الحالة (JSON)
+Statistics — {0},إحصائيات — {0}
+Stored,مخزن
+String,نص
+Switch to Desk,التحويل إلى المكتب
+Switch to Insights v2,التحويل إلى التحليلات v2
+Sync From,المزامنة من
+Sync Mode,وضع المزامنة
+Sync Strategy,استراتيجية المزامنة
+Sync tables from your data source to get started,زامِن الجداول من مصدر بياناتك للبدء
+Table Imported,تم استيراد الجدول
+Table Label,عنوان الجدول
+Table Name,اسم الجدول
+Table Restrictions,قيود الجدول
+Tables,الجداول
+Team Name,اسم الفريق
+Team Permissions,صلاحيات الفريق
+Teams,الفرق
+Telegram,تيليجرام
+Telegram API Token,رمز API لتيليجرام
+Telegram Chat ID,معرّف محادثة تيليجرام
+Temporal column used to detect rows that changed since the last sync. Use <b>modified</b> for mutable tables and <b>creation</b> for append-only tables.,عمود زمني يُستخدم لاكتشاف الصفوف التي تغيرت منذ آخر مزامنة. استخدم <b>modified</b> للجداول القابلة للتعديل و<b>creation</b> للجداول التي تُلحق بها الصفوف فقط.
+Text Rules,قواعد النص
+This FY,هذه السنة المالية
+This column is not available as a filter on this dashboard,هذا العمود غير متاح كفلتر في هذه اللوحة
+This will delete all warehouse data for <b>{0}</b> and reset the sync bookmark. Are you sure?,سيؤدي هذا إلى حذف جميع بيانات المستودع الخاصة بـ <b>{0}</b> وإعادة ضبط علامة المزامنة. هل أنت متأكد؟
+Time Taken (Seconds),الوقت المستغرق (ثواني)
+Top N percent,أعلى N بالمئة
+Top N values,أعلى N قيمة
+Total Sync Time,إجمالي وقت المزامنة
+Total Syncs,إجمالي عمليات المزامنة
+Transform,تحويل
+Transforms,التحويلات
+Transpose,تبديل الصفوف والأعمدة
+Try demo data,جرّب البيانات التجريبية
+Unexpected validation error,خطأ تحقق غير متوقع
+Unique Count of...,العدد المميز لـ...
+Unpivot,إلغاء المحور
+Update Alert,تحديث التنبيه
+Update Table Links,تحديث روابط الجداول
+Update Tables,تحديث الجداول
+Update or Insert,تحديث أو إدراج
+Upload CSV or Excel,رفع ملف CSV أو Excel
+Upload CSV/Excel/JSON File,رفع ملف CSV/Excel/JSON
+Upload a CSV or Excel file to create a new data source,ارفع ملف CSV أو Excel لإنشاء مصدر بيانات جديد
+Usage,الاستخدام
+Use Custom Condition,استخدام شرط مخصص
+Use Live Connection,استخدام اتصال مباشر
+Use secure connection (SSL)?,استخدام اتصال آمن (SSL)؟
+Validation failed,فشل التحقق
+Value Rules,قواعد القيمة
+Variable Value,قيمة المتغير
+Variables are used to store sensitive information such as API keys and credentials. They can be referenced and combined in your script just like any other variable. For eg.,تُستخدم المتغيرات لتخزين المعلومات الحساسة مثل مفاتيح API وبيانات الاعتماد. يمكن الإشارة إليها ودمجها في السكربت مثل أي متغير آخر. مثال:
+Vertical,رأسي
+Vertical Compact Layout,تخطيط رأسي مضغوط
+View Lineage,عرض السلسلة
+View SQL,عرض SQL
+Warehouse data cleared,تم مسح بيانات المستودع
+Week Starts On,يبدأ الأسبوع يوم
+Workbook,مصنف
+Workbooks,المصنفات
+World Map,خريطة العالم
+"Write Python code to fetch and transform data. Available globals:<br>• client: API client for the selected data source<br>• table: Write data to warehouse. Methods: insert(data, overwrite=False)<br>• state: Persist data between runs. Methods: get(key, default=None), set(key, value), delete(key), clear()<br>• secrets: Access secret keys. Methods: get(key)<br>• log(message): Log execution messages","اكتب كود بايثون لجلب البيانات وتحويلها. المتغيرات المتاحة:<br>• client: عميل API لمصدر البيانات المحدد<br>• table: كتابة البيانات إلى المستودع. الدوال: insert(data, overwrite=False)<br>• state: حفظ البيانات بين مرات التشغيل. الدوال: get(key, default=None), set(key, value), delete(key), clear()<br>• secrets: الوصول إلى المفاتيح السرية. الدوال: get(key)<br>• log(message): تسجيل رسائل التنفيذ"
+You can use markdown to format the message. Use double asterisks (**) for bold text. You can use the following fields in the message:,يمكنك استخدام Markdown لتنسيق الرسالة. استخدم نجمتين (**) للنص الغامق. يمكنك استخدام الحقول التالية في الرسالة:
+You do not have permission to access this resource,ليس لديك صلاحية للوصول إلى هذا المورد
+You do not have permission to modify this workbook,ليس لديك صلاحية لتعديل هذا المصنف
+You do not have permission to share this workbook,ليس لديك صلاحية لمشاركة هذا المصنف
+You haven't created any dashboards yet.,لم تنشئ أي لوحات بعد.
+Your workbooks will appear here. Create a new workbook to get started.,ستظهر مصنفاتك هنا. أنشئ مصنفًا جديدًا للبدء.
+after date,بعد التاريخ
+asc,تصاعدي
+before date,قبل التاريخ
+between dates,بين تاريخين
+desc,تنازلي
+does not contain,لا يحتوي على
+does not equal,لا يساوي
+e.g. 0 0 12 * * ?,مثال: 0 0 12 * * ?
+e.g. 123456789,مثال: 123456789
+e.g. Low Inventory,مثال: مخزون منخفض
+e.g. api_key,مثال: api_key
+"e.g. john@example.com, henry@example.com","مثال: john@example.com, henry@example.com"
+edges,الحواف
+greater than or equals,أكبر من أو يساوي
+is empty,فارغ
+is last month,هو الشهر الماضي
+is last week,هو الأسبوع الماضي
+is not empty,غير فارغ
+is this month,هو هذا الشهر
+is this week,هو هذا الأسبوع
+is this year,هو هذه السنة
+is today,هو اليوم
+is tomorrow,هو غدًا
+is yesterday,هو أمس
+less than or equals,أصغر من أو يساوي
+nodes,العقد
+sort_order,ترتيب العرض
+{0} columns selected,تم اختيار {0} أعمدة
