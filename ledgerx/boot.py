@@ -73,12 +73,27 @@ def _add_insights_tile(bootinfo):
 	app with its own /insights page) never reaches the home grid by itself. Add its tile here, after
 	Frappe's own filtering, for users who can actually open Insights."""
 	try:
-		if "desktop_icons" not in bootinfo or frappe.session.user == "Guest":
-			return
-		if "insights" not in frappe.get_installed_apps():
+		if frappe.session.user == "Guest" or "insights" not in frappe.get_installed_apps():
 			return
 		allowed = {"System Manager", "Insights Admin", "Insights User"}
 		if not allowed.intersection(frappe.get_roles()):
+			return
+
+		# Default Apps screen: it is built from app_data, and only entries with on_apps_screen are drawn.
+		apps = bootinfo.get("app_data")
+		if apps is not None:
+			entry = next((a for a in apps if a.get("app_name") == "insights"), None)
+			if entry is None:
+				entry = frappe._dict(app_name="insights", app_title="Insights", dock=[], desk_route="")
+				apps.append(entry)
+			entry["on_apps_screen"] = True
+			entry["app_route"] = entry.get("app_route") or "/insights"
+			entry["app_title"] = entry.get("app_title") or "Insights"
+			entry["sequence_id"] = entry.get("sequence_id") or 900
+			entry["app_logo_url"] = MARK
+
+		# Arrangeable icon grid (only when the site uses it).
+		if "desktop_icons" not in bootinfo:
 			return
 		icons = bootinfo["desktop_icons"] or []
 		if any((i.get("label") == "Insights") for i in icons):
