@@ -58,6 +58,7 @@ def after_migrate():
 	ensure_insights_icon()
 	apply_app_logos()
 	translate_insights_titles()
+	grant_insights_admin()
 
 
 # Pages whose permission role was once wrong. Frappe only writes a Page's roles when the page is first created, so an old
@@ -151,6 +152,30 @@ def _swap_data_uri_logo(text, new_url):
 			out.append(text[pos:end])
 		pos = end
 	return "".join(out)
+
+
+def grant_insights_admin():
+	"""Insights shows Workbooks, Data Sources and Settings only to users who hold the "Insights Admin" or
+	"Insights User" role; a System Manager without it sees the Dashboards list alone. Give every enabled System
+	Manager the Insights Admin role (adds only, never removes). By hand:
+	    bench --site <site> execute ledgerx.install.grant_insights_admin"""
+	given = []
+	try:
+		if "insights" not in frappe.get_installed_apps() or not frappe.db.exists("Role", "Insights Admin"):
+			return "insights not installed"
+		users = frappe.get_all("Has Role", filters={"role": "System Manager", "parenttype": "User"}, pluck="parent")
+		for u in set(users) | {"Administrator"}:
+			if u in ("Guest",) or not frappe.db.exists("User", u):
+				continue
+			if frappe.db.get_value("User", u, "enabled") and not frappe.db.exists(
+				"Has Role", {"parent": u, "parenttype": "User", "role": "Insights Admin"}
+			):
+				frappe.get_doc("User", u).add_roles("Insights Admin")
+				given.append(u)
+		frappe.db.commit()
+	except Exception:
+		frappe.log_error(title="LedgerX: grant_insights_admin")
+	return f"Insights Admin given to: {', '.join(given) or 'nobody (already had it)'}"
 
 
 INSIGHTS_TITLES_AR = {
