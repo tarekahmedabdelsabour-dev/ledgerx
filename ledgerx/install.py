@@ -118,41 +118,57 @@ def apply_app_logos():
 	return changed or "nothing to change"
 
 
-def _swap_inlined_insights_logo():
-	"""Insights' sidebar logo is a tiny SVG that the build inlined into its JavaScript as a data: address, so
-	there is no picture file to replace. Find that address (the SVG with the dark #1C2925 tile) and point it at the
-	LedgerX tile instead. The first time, the original script is kept as <file>.orig."""
-	import glob
-	import re
-	import shutil
+def _swap_data_uri_logo(text, new_url):
+	"""Replace every inlined SVG data: address that holds the dark #1C2925 Insights tile with `new_url`.
+	The address sits inside a JS string; the quote char just before it is the delimiter (the SVG itself uses
+	single quotes, so a plain pattern would cut it short). Returns the new text."""
+	import base64
 	from urllib.parse import unquote
+
+	marker = "data:image/svg+xml"
+	out, pos = [], 0
+	while True:
+		i = text.find(marker, pos)
+		if i < 0:
+			out.append(text[pos:])
+			break
+		delim = text[i - 1] if i > 0 and text[i - 1] in "\"'`" else None
+		end = text.find(delim, i) if delim else -1
+		if end < 0:
+			out.append(text[pos : i + len(marker)])
+			pos = i + len(marker)
+			continue
+		uri = text[i:end]
+		head, _, body = uri.partition(",")
+		try:
+			body = base64.b64decode(body + "=" * (-len(body) % 4)).decode("utf-8", "ignore") if ";base64" in head else unquote(body)
+		except Exception:
+			body = ""
+		if "1C2925" in body.upper():
+			out.append(text[pos:i] + new_url)
+		else:
+			out.append(text[pos:end])
+		pos = end
+	return "".join(out)
+
+
+def _swap_inlined_insights_logo():
+	"""Insights' sidebar logo is a tiny SVG that the build inlined into its JavaScript (Login, Workbook,
+	GeneralSettings, main ...) as a data: address, so there is no picture file to replace. Point those addresses
+	at the LedgerX tile. The first time, the original script is kept as <file>.orig."""
+	import glob
+	import shutil
 
 	if "insights" not in frappe.get_installed_apps():
 		return []
 	new = "/assets/ledgerx/images/apps/insights.svg"
-	pattern = re.compile(r"data:image/svg\+xml(?:;base64)?,[^\"'`)\s]+")
 	done = []
 	for path in glob.glob(os.path.join(frappe.get_app_path("insights", "public", "frontend"), "assets", "*.js")):
 		try:
 			text = open(path, encoding="utf-8").read()
-			if "1C2925" not in text and "MUMyOTI1" not in text and "1c2925" not in text.lower():
+			if "1c2925" not in text.lower() and "MUMyOTI1" not in text:
 				continue
-
-			def repl(m):
-				uri = m.group(0)
-				body = uri.split(",", 1)[1]
-				if ";base64" in uri.split(",", 1)[0]:
-					import base64
-
-					try:
-						body = base64.b64decode(body + "=" * (-len(body) % 4)).decode("utf-8", "ignore")
-					except Exception:
-						return uri
-				else:
-					body = unquote(body)
-				return new if "1C2925" in body.upper() else uri
-
-			out = pattern.sub(repl, text)
+			out = _swap_data_uri_logo(text, new)
 			if out != text:
 				if not os.path.exists(path + ".orig"):
 					shutil.copy2(path, path + ".orig")
