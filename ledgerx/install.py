@@ -64,23 +64,32 @@ PAGE_ROLE_FIXES = {"ledgerx-meet": ("System User", "Desk User")}
 def ensure_insights_icon():
 	"""Give the Insights app a tile on the apps screen.
 
-	Insights runs its own web app at /insights and ships no Desktop Icon, so it never shows up on the home grid.
-	Creates one external-link tile (owned by Administrator) when Insights is installed and no tile points at it.
-	Safe to run on every migrate; also runnable by hand:  bench --site <site> execute ledgerx.install.ensure_insights_icon
+	Insights ships no Desktop Icon, so it never shows up on the home grid. Creates one tile (owned by Administrator)
+	when Insights is installed. The tile opens Insights' workspace sidebar when it exists, else the /insights page.
+	An existing tile with the label "Insights" is corrected to the same target. Safe on every migrate; by hand:
+	    bench --site <site> execute ledgerx.install.ensure_insights_icon
 	"""
 	try:
 		if "insights" not in frappe.get_installed_apps() or not frappe.db.exists("DocType", "Desktop Icon"):
 			return "insights not installed"
-		if frappe.db.exists("Desktop Icon", {"link": "/insights"}) or frappe.db.exists("Desktop Icon", {"label": "Insights"}):
-			return "already there"
-		icon = frappe.get_doc({
-			"doctype": "Desktop Icon", "label": "Insights", "icon_type": "Link", "link_type": "External",
-			"link": "/insights", "logo_url": "/assets/ledgerx/images/ledgerx-mark.svg", "standard": 0, "hidden": 0,
-		})
-		icon.insert(ignore_permissions=True)
+		if frappe.db.exists("DocType", "Workspace Sidebar") and frappe.db.exists("Workspace Sidebar", "Insights"):
+			target = {"link_type": "Workspace Sidebar", "link_to": "Insights", "link": None}
+		else:
+			target = {"link_type": "External", "link_to": None, "link": "/insights"}
+		fields = {"label": "Insights", "icon_type": "Link", "logo_url": "/assets/ledgerx/images/ledgerx-mark.svg",
+		          "standard": 0, "hidden": 0, **target}
+		name = frappe.db.get_value("Desktop Icon", {"label": "Insights"}, "name")
+		if name:
+			icon = frappe.get_doc("Desktop Icon", name)
+			icon.update(fields)
+			icon.save(ignore_permissions=True)
+			result = "updated"
+		else:
+			frappe.get_doc({"doctype": "Desktop Icon", **fields}).insert(ignore_permissions=True)
+			result = "created"
 		frappe.db.commit()
 		frappe.clear_cache()
-		return "created"
+		return f"{result} ({target['link_type']})"
 	except Exception:
 		frappe.log_error(title="LedgerX: Insights icon")
 		return "failed (see Error Log)"
