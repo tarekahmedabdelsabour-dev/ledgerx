@@ -4,6 +4,8 @@ Runs after install and after every migrate. It is idempotent and only writes fie
 actually exist on the installed Frappe version, so it is safe across minor Frappe changes.
 """
 
+import os
+
 import frappe
 
 LOGO = "/assets/ledgerx/images/ledgerx-logo.svg"
@@ -54,11 +56,65 @@ def after_migrate():
 	remove_videos()
 	fix_page_roles()
 	ensure_insights_icon()
+	apply_app_logos()
 
 
 # Pages whose permission role was once wrong. Frappe only writes a Page's roles when the page is first created, so an old
 # site keeps the old row after an update: this fixes it on every migrate (idempotent, never aborts the migrate).
 PAGE_ROLE_FIXES = {"ledgerx-meet": ("System User", "Desk User")}
+
+
+# Logos of apps that draw their own screens (Insights, Raven) and cannot be themed from outside: the LedgerX
+# tile replaces the picture file in the app's public folder (first time: the original is kept as <file>.orig).
+# target (relative to the app's public folder, "*" allowed)  ->  source in ledgerx/public/images/brand|apps
+APP_LOGO_FILES = {
+	"insights": {
+		"frontend/favicon.png": "brand/insights-192.png",
+		"frontend/insights-logo.png": "brand/insights-192.png",
+		"frontend/assets/insights-logo-new-*.svg": "apps/insights.svg",
+	},
+	"raven": {
+		"raven_logo.svg": "apps/raven.svg",
+		"favicon.ico": "brand/raven-192.png",
+		"manifest/favicon.svg": "apps/raven.svg",
+		"manifest/favicon-96x96.png": "brand/raven-96.png",
+		"manifest/favicon-32x32.png": "brand/raven-32.png",
+		"manifest/favicon-16x16.png": "brand/raven-16.png",
+	},
+}
+
+
+def apply_app_logos():
+	"""Put the LedgerX tile on Insights and Raven (tab icon and in-app logo). Safe on every migrate; by hand:
+	    bench --site <site> execute ledgerx.install.apply_app_logos
+	Re-run after updating those apps (their update restores the original pictures). Returns what changed."""
+	import glob
+	import shutil
+
+	changed = []
+	try:
+		mine = frappe.get_app_path("ledgerx", "public", "images")
+		for app, files in APP_LOGO_FILES.items():
+			if app not in frappe.get_installed_apps():
+				continue
+			base = frappe.get_app_path(app, "public")
+			for target, source in files.items():
+				src = os.path.join(mine, source)
+				if not os.path.exists(src):
+					continue
+				for path in glob.glob(os.path.join(base, target)):
+					try:
+						if os.path.exists(path) and open(path, "rb").read() == open(src, "rb").read():
+							continue
+						if not os.path.exists(path + ".orig") and os.path.exists(path):
+							shutil.copy2(path, path + ".orig")
+						shutil.copyfile(src, path)
+						changed.append(f"{app}:{os.path.relpath(path, base)}")
+					except Exception:
+						frappe.log_error(title=f"LedgerX: logo not replaced ({path})")
+	except Exception:
+		frappe.log_error(title="LedgerX: apply_app_logos")
+	return changed or "nothing to change"
 
 
 def ensure_insights_icon():
