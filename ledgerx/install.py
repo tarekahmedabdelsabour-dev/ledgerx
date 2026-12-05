@@ -53,11 +53,37 @@ def after_migrate():
 	apply_print_style()
 	remove_videos()
 	fix_page_roles()
+	ensure_insights_icon()
 
 
 # Pages whose permission role was once wrong. Frappe only writes a Page's roles when the page is first created, so an old
 # site keeps the old row after an update: this fixes it on every migrate (idempotent, never aborts the migrate).
 PAGE_ROLE_FIXES = {"ledgerx-meet": ("System User", "Desk User")}
+
+
+def ensure_insights_icon():
+	"""Give the Insights app a tile on the apps screen.
+
+	Insights runs its own web app at /insights and ships no Desktop Icon, so it never shows up on the home grid.
+	Creates one external-link tile (owned by Administrator) when Insights is installed and no tile points at it.
+	Safe to run on every migrate; also runnable by hand:  bench --site <site> execute ledgerx.install.ensure_insights_icon
+	"""
+	try:
+		if "insights" not in frappe.get_installed_apps() or not frappe.db.exists("DocType", "Desktop Icon"):
+			return "insights not installed"
+		if frappe.db.exists("Desktop Icon", {"link": "/insights"}) or frappe.db.exists("Desktop Icon", {"label": "Insights"}):
+			return "already there"
+		icon = frappe.get_doc({
+			"doctype": "Desktop Icon", "label": "Insights", "icon_type": "Link", "link_type": "External",
+			"link": "/insights", "logo_url": "/assets/ledgerx/images/ledgerx-mark.svg", "standard": 0, "hidden": 0,
+		})
+		icon.insert(ignore_permissions=True)
+		frappe.db.commit()
+		frappe.clear_cache()
+		return "created"
+	except Exception:
+		frappe.log_error(title="LedgerX: Insights icon")
+		return "failed (see Error Log)"
 
 
 def fix_page_roles():
