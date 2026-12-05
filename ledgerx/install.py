@@ -112,9 +112,55 @@ def apply_app_logos():
 						changed.append(f"{app}:{os.path.relpath(path, base)}")
 					except Exception:
 						frappe.log_error(title=f"LedgerX: logo not replaced ({path})")
+		changed += _swap_inlined_insights_logo()
 	except Exception:
 		frappe.log_error(title="LedgerX: apply_app_logos")
 	return changed or "nothing to change"
+
+
+def _swap_inlined_insights_logo():
+	"""Insights' sidebar logo is a tiny SVG that the build inlined into its JavaScript as a data: address, so
+	there is no picture file to replace. Find that address (the SVG with the dark #1C2925 tile) and point it at the
+	LedgerX tile instead. The first time, the original script is kept as <file>.orig."""
+	import glob
+	import re
+	import shutil
+	from urllib.parse import unquote
+
+	if "insights" not in frappe.get_installed_apps():
+		return []
+	new = "/assets/ledgerx/images/apps/insights.svg"
+	pattern = re.compile(r"data:image/svg\+xml(?:;base64)?,[^\"'`)\s]+")
+	done = []
+	for path in glob.glob(os.path.join(frappe.get_app_path("insights", "public", "frontend"), "assets", "*.js")):
+		try:
+			text = open(path, encoding="utf-8").read()
+			if "1C2925" not in text and "MUMyOTI1" not in text and "1c2925" not in text.lower():
+				continue
+
+			def repl(m):
+				uri = m.group(0)
+				body = uri.split(",", 1)[1]
+				if ";base64" in uri.split(",", 1)[0]:
+					import base64
+
+					try:
+						body = base64.b64decode(body + "=" * (-len(body) % 4)).decode("utf-8", "ignore")
+					except Exception:
+						return uri
+				else:
+					body = unquote(body)
+				return new if "1C2925" in body.upper() else uri
+
+			out = pattern.sub(repl, text)
+			if out != text:
+				if not os.path.exists(path + ".orig"):
+					shutil.copy2(path, path + ".orig")
+				open(path, "w", encoding="utf-8").write(out)
+				done.append(f"insights:{os.path.basename(path)} (sidebar logo)")
+		except Exception:
+			frappe.log_error(title=f"LedgerX: Insights logo in {path}")
+	return done
 
 
 def ensure_insights_icon():
