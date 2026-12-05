@@ -57,6 +57,7 @@ def after_migrate():
 	fix_page_roles()
 	ensure_insights_icon()
 	apply_app_logos()
+	translate_insights_titles()
 
 
 # Pages whose permission role was once wrong. Frappe only writes a Page's roles when the page is first created, so an old
@@ -150,6 +151,40 @@ def _swap_data_uri_logo(text, new_url):
 			out.append(text[pos:end])
 		pos = end
 	return "".join(out)
+
+
+INSIGHTS_TITLES_AR = {
+	"Assets": "الأصول", "Attendance": "الحضور والانصراف", "Business Overview": "نظرة عامة على الأعمال",
+	"Buying": "المشتريات", "Employee Lifecycle": "دورة حياة الموظف", "Expense Claims": "مطالبات المصروفات",
+	"Human Resource": "الموارد البشرية", "Payroll": "الرواتب", "Receivables": "الذمم المدينة",
+	"Recruitment": "التوظيف", "Selling": "المبيعات", "Stock": "المخزون", "Accounts": "الحسابات",
+	"Accounts Receivable": "الذمم المدينة", "Accounts Payable": "الذمم الدائنة", "Leave": "الإجازات",
+	"Projects": "المشاريع", "Manufacturing": "التصنيع", "Payables": "الذمم الدائنة", "Sales": "المبيعات",
+	"Purchasing": "المشتريات", "Inventory": "المخزون", "Finance": "المالية", "Overview": "نظرة عامة",
+}
+
+
+def translate_insights_titles():
+	"""Show the dashboards and workbooks that ERPNext / HRMS ship under Arabic titles. Only exact English matches
+	are changed (a title you renamed yourself is never touched). Plain database update, so it does not alter the
+	shipped files; runs after each migrate because an Insights update may put the English titles back. By hand:
+	    bench --site <site> execute ledgerx.install.translate_insights_titles"""
+	changed = 0
+	try:
+		if "insights" not in frappe.get_installed_apps():
+			return "insights not installed"
+		for dt in ("Insights Dashboard v3", "Insights Workbook"):
+			if not frappe.db.exists("DocType", dt):
+				continue
+			for row in frappe.get_all(dt, fields=["name", "title"]):
+				ar = INSIGHTS_TITLES_AR.get(row.title)
+				if ar and ar != row.title:
+					frappe.db.set_value(dt, row.name, "title", ar, update_modified=False)
+					changed += 1
+		frappe.db.commit()
+	except Exception:
+		frappe.log_error(title="LedgerX: translate_insights_titles")
+	return f"{changed} titles translated"
 
 
 def _rename_insights_sources(text):
