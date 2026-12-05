@@ -124,7 +124,7 @@ def patch_insights_titles(*args, **kwargs):
 	if _INSIGHTS_PATCHED:
 		return
 	try:
-		from insights.insights import standard
+		from insights import standard
 	except Exception:
 		return  # Insights not installed
 	original_title, original_logo = standard.app_title, standard.app_logo_url
