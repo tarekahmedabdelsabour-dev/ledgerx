@@ -152,6 +152,15 @@ def _swap_data_uri_logo(text, new_url):
 	return "".join(out)
 
 
+def _rename_insights_sources(text):
+	"""The dashboard cards of Insights name their source app from a fixed table in its script
+	(erpnext -> "ERPNext", hrms -> "Frappe HR"); show the LedgerX names instead."""
+	import re
+
+	text = re.sub(r"(erpnext\s*:\s*)([\"'`])ERPNext\2", r"\1\2LedgerX\2", text)
+	return re.sub(r"(hrms\s*:\s*)([\"'`])Frappe HR\2", r"\1\2LedgerX HR\2", text)
+
+
 def _swap_inlined_insights_logo():
 	"""Insights' sidebar logo is a tiny SVG that the build inlined into its JavaScript (Login, Workbook,
 	GeneralSettings, main ...) as a data: address, so there is no picture file to replace. Point those addresses
@@ -166,9 +175,10 @@ def _swap_inlined_insights_logo():
 	for path in glob.glob(os.path.join(frappe.get_app_path("insights", "public", "frontend"), "assets", "*.js")):
 		try:
 			text = open(path, encoding="utf-8").read()
-			if "1c2925" not in text.lower() and "MUMyOTI1" not in text:
+			if "1c2925" not in text.lower() and "MUMyOTI1" not in text and "Frappe HR" not in text:
 				continue
 			out = _swap_data_uri_logo(text, new)
+			out = _rename_insights_sources(out)
 			if out != text:
 				if not os.path.exists(path + ".orig"):
 					shutil.copy2(path, path + ".orig")

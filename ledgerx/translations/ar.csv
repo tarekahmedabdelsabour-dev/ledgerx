@@ -911,7 +911,7 @@ Foreign Table,الجدول الخارجي
 Foreign Table Label,عنوان الجدول الخارجي
 Format Option,خيار التنسيق
 Format SQL,تنسيق SQL
-Frappe Insights,تحليلات Frappe
+Frappe Insights,تحليلات LedgerX
 Generated SQL,SQL المُولَّد
 Green-Red,أخضر-أحمر
 Group & Summarize,تجميع وتلخيص
@@ -976,7 +976,7 @@ Is Builder Query,استعلام منشئ
 Is DuckLake,هو DuckLake
 Is Expanded,موسّع
 Is Expression,تعبير
-Is Frappe Database,قاعدة بيانات Frappe
+Is Frappe Database,قاعدة بيانات LedgerX
 Is Native Query,استعلام أصلي
 Is Query Based,قائم على استعلام
 Is Saved as Table,محفوظ كجدول
@@ -998,7 +998,7 @@ Left Column,العمود الأيسر
 Left Table,الجدول الأيسر
 Legacy,قديم
 Linked Charts,الرسوم المرتبطة
-Login to Frappe Cloud,تسجيل الدخول إلى Frappe Cloud
+Login to Frappe Cloud,تسجيل الدخول إلى السحابة
 Long Int,عدد صحيح طويل
 Manage Team,إدارة الفريق
 Manage Workbook Access,إدارة الوصول إلى المصنف
@@ -1229,3 +1229,48 @@ less than or equals,أصغر من أو يساوي
 nodes,العقد
 sort_order,ترتيب العرض
 {0} columns selected,تم اختيار {0} أعمدة
+"A Frappe Framework instance can function as an OAuth Client, Resource, or Authorization server. This DocType contains settings related to all three.",يمكن لنسخة من إطار عمل LedgerX أن تعمل كعميل OAuth أو مورد أو خادم ترخيص. يحتوي نوع المستند هذا على إعدادات متعلقة بالوظائف الثلاث.
+"Enter static url parameters here (Eg. sender=ERPNext, username=ERPNext, password=1234 etc.)",أدخل المعلمات URL ثابت هنا (مثلا المرسل = LedgerX، اسم المستخدم = LedgerX، كلمة المرور = 1234 الخ)
+Failed to request login to Frappe Cloud,فشل طلب تسجيل الدخول إلى السحابة
+Frappe Mail OAuth Error,خطأ في مصادقة بريد LedgerX
+Frappe page builder using components,أداة إنشاء صفحات LedgerX باستخدام المكونات
+Open Frappe CRM,فتح LedgerX CRM
+Open Frappe Helpdesk,فتح LedgerX Helpdesk
+Switch to Frappe CRM,التبديل إلى LedgerX CRM
+Update from Frappe Cloud,تحديث من السحابة
+Validate Frappe Mail Settings,التحقق من صحة إعدادات بريد LedgerX
+Allowed Users is not required as Frappe CRM is already installed on the site.,المستخدمون المسموح لهم غير مطلوبين لأن LedgerX CRM مثبت بالفعل على الموقع.
+Allowed Users is required for data synchronization from remote Frappe CRM site.,مطلوب تحديد المستخدمين المسموح لهم لمزامنة البيانات من موقع LedgerX CRM البعيد.
+ERPNext will make a stock ledger entry for each transaction of this item. Keep unchecked for non-stock or service items.,سيقوم LedgerX بإنشاء قيد دفتر مخزون لكل معاملة لهذا الصنف. اتركه غير محدد للأصناف غير المخزنية أو الخدمية.
+Enable Frappe CRM Data Synchronization,تمكين مزامنة بيانات LedgerX CRM
+Frappe CRM Allowed User,مستخدم LedgerX CRM المسموح به
+Frappe CRM data synchronization is not enabled on ERPNext. Contact System Manager of ERPNext.,مزامنة بيانات LedgerX CRM غير مُفعّلة على LedgerX. يرجى الاتصال بمدير النظام في LedgerX.
+"If this option is configured 'Yes', ERPNext will prevent you from creating a Purchase Invoice or Receipt without creating a Purchase Order first. This configuration can be overridden for a particular supplier by enabling the 'Allow Purchase Invoice Creation Without Purchase Order' checkbox in the Supplier master.",إذا تم تكوين هذا الخيار &quot;نعم&quot; ، سيمنعك LedgerX من إنشاء فاتورة شراء أو إيصال دون إنشاء أمر شراء أولاً. يمكن تجاوز هذا التكوين لمورد معين عن طريق تمكين مربع الاختيار &quot;السماح بإنشاء فاتورة الشراء بدون أمر شراء&quot; في مدير المورد.
+"If this option is configured 'Yes', ERPNext will prevent you from creating a Purchase Invoice without creating a Purchase Receipt first. This configuration can be overridden for a particular supplier by enabling the 'Allow Purchase Invoice Creation Without Purchase Receipt' checkbox in the Supplier master.",إذا تم تكوين هذا الخيار &quot;نعم&quot; ، سيمنعك LedgerX من إنشاء فاتورة شراء دون إنشاء إيصال شراء أولاً. يمكن تجاوز هذا التكوين لمورد معين عن طريق تمكين مربع الاختيار &quot;السماح بإنشاء فاتورة الشراء بدون إيصال شراء&quot; في مدير المورد.
+"If you are maintaining stock of this Item in your Inventory, ERPNext will make a stock ledger entry for each transaction of this item.",إذا كنت تحتفظ بمخزون من هذا الصنف في مخزونك، فسيقوم نظام LedgerX بإجراء قيد في دفتر الأستاذ للمخزون لكل معاملة لهذا الصنف.
+Please add atleast one user on Allowed Users to allow Data Synchronization from Frappe CRM site.,يرجى إضافة مستخدم واحد على الأقل إلى المستخدمين المسموح لهم للسماح بمزامنة البيانات من موقع LedgerX CRM.
+"SMS Settings.allowed_roles not found. Update the Frappe Framework app to a version that includes this field, then re-run bench migrate.",لم يتم العثور على SMS Settings.allowed_roles. يرجى تحديث تطبيق LedgerX Framework إلى إصدار يتضمن هذا الحقل، ثم أعد تشغيل bench migrate.
+This action will unlink this account from any external service integrating ERPNext with your bank accounts. It cannot be undone. Are you certain ?,سيؤدي هذا الإجراء إلى إلغاء ربط هذا الحساب بأي خدمة خارجية تدمج LedgerX مع حساباتك المصرفية. لا يمكن التراجع. هل أنت متأكد؟
+User not allowed to synchronize data from Frappe CRM on ERPNext. Contact System Manager of ERPNext.,المستخدم غير مسموح له بمزامنة البيانات من LedgerX CRM إلى LedgerX. يرجى الاتصال بمدير النظام في LedgerX.
+"WARNING: Exotel app has been separated from ERPNext, please install the app to continue using Exotel integration.",تحذير: تم فصل تطبيق Exotel عن LedgerX، يرجى تثبيت التطبيق لمواصلة استخدام تكامل Exotel.
+Are you sure you want to login to your Frappe Cloud dashboard?,هل أنت متأكد أنك تريد تسجيل الدخول إلى لوحة معلومات السحابة الخاصة بك؟
+Login to Frappe Cloud?,تسجيل الدخول إلى السحابة؟
+"First Frappe HR, now Raven. You're on a roll.",LedgerX HR أولًا، والآن Raven. أنت في أفضل حالاتك.
+Frappe,LedgerX
+Frappe Cloud,السحابة
+Frappe HR,LedgerX HR
+Frappe HR isn't installed,LedgerX HR غير مثبّت
+Frappe Integrations,تكاملات LedgerX
+Frappe Meet,LedgerX Meet
+Frappe Meet Hosted URLs,روابط LedgerX Meet المستضافة
+Frappe Meet sites,مواقع LedgerX Meet
+"Install Frappe HR on this site to sync employees, departments and leaves with Raven.",ثبّت LedgerX HR على هذا الموقع لمزامنة الموظفين والأقسام والإجازات مع Raven.
+Raven will soon support AI integrations via Frappe Flow.,سيدعم Raven قريبًا تكاملات الذكاء الاصطناعي عبر LedgerX Flow.
+Site URLs of where Frappe Meet is hosted to show previews of meeting links. Separated by newline characters.,روابط المواقع التي يُستضاف عليها LedgerX Meet لعرض معاينات روابط الاجتماعات. افصل بينها بأسطر جديدة.
+The following code samples show how to use the bot/agent in a Frappe app or Server Script.,توضح أمثلة الشيفرة التالية كيفية استخدام البوت أو الوكيل في تطبيق LedgerX أو Server Script.
+This site sends push notifications through Frappe Cloud.,يرسل هذا الموقع الإشعارات الفورية عبر السحابة.
+see Frappe's Jinja documentation,راجع توثيق Jinja في LedgerX
+Dashboards from ERPNext and Frappe HR,لوحات من LedgerX والموارد البشرية
+"ERPNext and Frappe HR now ship dashboards,",يأتي LedgerX والموارد البشرية الآن بلوحات جاهزة،
+"Fiscal years now start on {0}, from ERPNext’s current fiscal year.",تبدأ السنوات المالية الآن في {0}، من السنة المالية الحالية في LedgerX.
+Frappe Framework,LedgerX
