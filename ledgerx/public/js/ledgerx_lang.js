@@ -26,6 +26,13 @@
 	}
 
 	function current() {
+		// Insights (/insights) is a standalone app whose <html lang> stays "en": use the saved choice, else what the page shows.
+		if (/^\/insights(\/|$)/.test(location.pathname)) {
+			var c = document.cookie.match(/(?:^|;\s*)preferred_language=([^;]*)/);
+			if (c) return decodeURIComponent(c[1]).toLowerCase().indexOf("ar") === 0 ? "ar" : "en";
+			var txt = (document.body && document.body.innerText) || "";
+			return (txt.match(/[\u0600-\u06FF]/g) || []).length > 12 ? "ar" : "en";
+		}
 		var f = window.frappe || {};
 		var l = document.documentElement.getAttribute("lang") || (f.boot && f.boot.lang) || f.lang || "en";
 		return String(l).toLowerCase().indexOf("ar") === 0 ? "ar" : "en";
