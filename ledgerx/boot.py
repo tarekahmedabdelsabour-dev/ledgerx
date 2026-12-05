@@ -107,3 +107,33 @@ def _add_insights_tile(bootinfo):
 	except Exception:
 		pass
 
+
+
+_INSIGHTS_PATCHED = False
+_SHIPPED_TITLES = {"erpnext": "LedgerX", "hrms": f"{BRAND} HR"}
+_SHIPPED_LOGOS = {
+	"erpnext": "/assets/ledgerx/images/apps/accounting.svg",
+	"hrms": "/assets/ledgerx/images/apps/hr.svg",
+}
+
+
+def patch_insights_titles(*args, **kwargs):
+	"""Insights labels each shipped dashboard with the title and logo its source app declares ("ERPNext",
+	"Frappe HR"). Make it ask LedgerX's names instead. Runs on each request, patches once per process."""
+	global _INSIGHTS_PATCHED
+	if _INSIGHTS_PATCHED:
+		return
+	try:
+		from insights.insights import standard
+	except Exception:
+		return  # Insights not installed
+	original_title, original_logo = standard.app_title, standard.app_logo_url
+
+	def app_title(app):
+		return _SHIPPED_TITLES.get(app) or original_title(app)
+
+	def app_logo_url(app):
+		return _SHIPPED_LOGOS.get(app) or original_logo(app)
+
+	standard.app_title, standard.app_logo_url = app_title, app_logo_url
+	_INSIGHTS_PATCHED = True

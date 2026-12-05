@@ -18,6 +18,7 @@ app_logo_url = "/assets/ledgerx/images/ledgerx-logo.svg"
 # LedgerX has no apps-screen tile of its own on purpose: ERPNext's tile is shown as LedgerX
 # instead (name + logo), see ledgerx/boot.py. A second tile would open the same screen.
 boot_session = "ledgerx.boot.extend_bootinfo"
+before_request = ["ledgerx.boot.patch_insights_titles"]
 
 # Desk (the logged-in interface). Plain files from public/ are served from /assets/ledgerx/,
 # so no `bench build` is needed for CSS/JS edits - just hard-refresh the browser.
