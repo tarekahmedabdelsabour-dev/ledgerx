@@ -70,5 +70,6 @@ has_permission = {
 after_request = [
 	"ledgerx.crm_branding.after_request",
 	"ledgerx.raven_bar.after_request",
+	"ledgerx.insights_titles.after_request",
 	"ledgerx.html_branding.after_request",
 ]

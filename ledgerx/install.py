@@ -178,22 +178,21 @@ def grant_insights_admin():
 	return f"Insights Admin given to: {', '.join(given) or 'nobody (already had it)'}"
 
 
+# The dashboards ERPNext / HRMS ship, English title -> Arabic. Shown by ledgerx.insights_titles while the
+# user's language is Arabic; the stored titles stay English (so switching to English really switches).
 INSIGHTS_TITLES_AR = {
 	"Assets": "الأصول", "Attendance": "الحضور والانصراف", "Business Overview": "نظرة عامة على الأعمال",
 	"Buying": "المشتريات", "Employee Lifecycle": "دورة حياة الموظف", "Expense Claims": "مطالبات المصروفات",
 	"Human Resource": "الموارد البشرية", "Payroll": "الرواتب", "Receivables": "الذمم المدينة",
-	"Recruitment": "التوظيف", "Selling": "المبيعات", "Stock": "المخزون", "Accounts": "الحسابات",
-	"Accounts Receivable": "الذمم المدينة", "Accounts Payable": "الذمم الدائنة", "Leave": "الإجازات",
-	"Projects": "المشاريع", "Manufacturing": "التصنيع", "Payables": "الذمم الدائنة", "Sales": "المبيعات",
-	"Purchasing": "المشتريات", "Inventory": "المخزون", "Finance": "المالية", "Overview": "نظرة عامة",
+	"Recruitment": "التوظيف", "Selling": "المبيعات", "Stock": "المخزون",
 }
 
 
 def translate_insights_titles():
-	"""Show the dashboards and workbooks that ERPNext / HRMS ship under Arabic titles. Only exact English matches
-	are changed (a title you renamed yourself is never touched). Plain database update, so it does not alter the
-	shipped files; runs after each migrate because an Insights update may put the English titles back. By hand:
-	    bench --site <site> execute ledgerx.install.translate_insights_titles"""
+	"""Undo the earlier version of this step, which wrote the Arabic titles into the database: put the English
+	shipped titles back (only where the title is exactly the Arabic one we wrote). The Arabic is now shown on
+	the fly, so the language switch works. Safe to run any number of times."""
+	back = {ar: en for en, ar in INSIGHTS_TITLES_AR.items()}
 	changed = 0
 	try:
 		if "insights" not in frappe.get_installed_apps():
@@ -202,14 +201,13 @@ def translate_insights_titles():
 			if not frappe.db.exists("DocType", dt):
 				continue
 			for row in frappe.get_all(dt, fields=["name", "title"]):
-				ar = INSIGHTS_TITLES_AR.get(row.title)
-				if ar and ar != row.title:
-					frappe.db.set_value(dt, row.name, "title", ar, update_modified=False)
+				if row.title in back:
+					frappe.db.set_value(dt, row.name, "title", back[row.title], update_modified=False)
 					changed += 1
 		frappe.db.commit()
 	except Exception:
 		frappe.log_error(title="LedgerX: translate_insights_titles")
-	return f"{changed} titles translated"
+	return f"{changed} titles put back to English"
 
 
 def _rename_insights_sources(text):
