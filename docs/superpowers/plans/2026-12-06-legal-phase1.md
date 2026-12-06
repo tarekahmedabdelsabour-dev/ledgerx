@@ -189,7 +189,9 @@
 - Modify: `README.md`, docs for the owner (Arabic), `hooks.py` version, core `ledgerx` tests allowlists only if the audits flag a justified exemption (each with a reason)
 - Test: `test_static_guards.py` (translation coverage: every DocType label and field label has an Arabic entry), `test_export.py`
 
-- [ ] **Step 1: Failing tests:** `test_every_label_has_arabic`, `test_log_access_is_post_and_checked`, `test_export_requires_read_permission` (static guard).
+- Also create `ledgerx_legal/utils/dates.py` with `hijri_label(d: date) -> str` (e.g. "1447-09-01 هـ") and show it beside the Gregorian date on Hearing and Deadline forms (spec: Hijri and Gregorian side by side).
+
+- [ ] **Step 1: Failing tests:** `test_hijri_label_matches_converter` (a fixed Gregorian date's label equals the library's conversion computed in the test), `test_every_label_has_arabic`, `test_log_access_is_post_and_checked`, `test_export_requires_read_permission` (static guard).
 - [ ] **Step 2: Run** → FAIL.
 - [ ] **Step 3: Implement** the above; run `tools/gen.py`; bump version to `0.1.1`.
 - [ ] **Step 4: Run** the app tests, the core audits, and the opt-in smoke install (`LEDGERX_SMOKE=1`) → all PASS.
