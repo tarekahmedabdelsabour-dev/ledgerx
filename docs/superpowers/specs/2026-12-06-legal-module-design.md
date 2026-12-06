@@ -1,6 +1,6 @@
 # LedgerX Legal (ledgerx_legal) — design
 
-Date: 2026-12-06 · Status: draft for approval
+Date: 2026-12-06 · Status: all open questions answered; awaiting owner's final approval
 
 ## Intent and why
 A general-purpose law-practice module of the LedgerX suite, for any law office from one lawyer to a large firm
@@ -50,6 +50,12 @@ Chosen 1: single install, consistent links; the cost is that the app grows over 
 
 ## Decisions made (owner)
 - A module inside LedgerX for general use. One app, phased. Deadline rules configurable per country, Egypt default.
+
+- Egyptian deadline rules: a lawyer known to the owner will review them. We ship a first draft of the known rules
+  (appeal, cassation, opposition...), every rule marked "Not reviewed"; the system refuses to CONFIRM a deadline
+  that came from a not-reviewed rule until a reviewer (role "Legal Rules Reviewer") marks the rule "Reviewed".
+- Trust money: no bank-account requirement. A separate liability sub-account per client in our books is the
+  default; an OPTIONAL setting links a designated bank account per client (or one shared trust bank account).
 
 ## Decisions made by me (to be checked)
 - Own DocTypes for Matter, Hearing, Deadline, Trust ledger, linked to ERPNext Customer, Employee, Timesheet,
