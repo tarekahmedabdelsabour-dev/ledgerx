@@ -33,6 +33,7 @@ app_include_js = [
 	f"/assets/ledgerx/js/ledgerx_excel.js?v={app_version}",
 	f"/assets/ledgerx/js/ledgerx_lang.js?v={app_version}",
 	f"/assets/ledgerx/js/ledgerx_ai.js?v={app_version}",
+	f"/assets/ledgerx/js/ledgerx_home_edit.js?v={app_version}",
 	f"/assets/ledgerx/js/ledgerx_meet.js?v={app_version}",
 ]
 
