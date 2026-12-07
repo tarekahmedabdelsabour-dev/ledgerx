@@ -67,6 +67,37 @@ def extend_bootinfo(bootinfo):
 			ic["logo_url"] = f"/assets/ledgerx/images/apps/{icon}.svg?v=1.9.54"
 
 	_add_insights_tile(bootinfo)
+	_apply_order(bootinfo)
+
+
+def _apply_order(bootinfo):
+	"""Put the home-screen tiles in LedgerX's order (see app_order.py); never blocks the page."""
+	try:
+		from ledgerx.app_order import DEFAULT_ORDER, order_items
+
+		order = frappe.conf.get("ledgerx_app_order") or DEFAULT_ORDER
+		apps = bootinfo.get("app_data")
+		if apps:
+			apps[:] = order_items(apps, "app_name", order)
+			for i, a in enumerate(apps, start=1):
+				a["sequence_id"] = i
+		icons = bootinfo.get("desktop_icons")
+		if icons:
+			top = [i for i in icons if not i.get("parent_icon")]
+			rest = [i for i in icons if i.get("parent_icon")]
+			label_app = {"Insights": "insights", "Raven": "raven"}
+			for i in top:
+				if not i.get("app") and i.get("label") in label_app:
+					i["_ord_app"] = label_app[i["label"]]
+				else:
+					i["_ord_app"] = i.get("app")
+			top = order_items(top, "_ord_app", order)
+			for n, i in enumerate(top, start=1):
+				i["idx"] = n
+				i.pop("_ord_app", None)
+			bootinfo["desktop_icons"] = top + rest
+	except Exception:
+		pass
 
 
 def _add_insights_tile(bootinfo):
