@@ -68,6 +68,25 @@ def extend_bootinfo(bootinfo):
 
 	_add_insights_tile(bootinfo)
 	_apply_order(bootinfo)
+	_translate_tile_titles(bootinfo)
+
+
+AR_TILE_TITLES = {"Raven": "الدردشة", "Insights": "التحليلات", "Frappe Framework": "الإطار"}
+
+
+def _translate_tile_titles(bootinfo):
+	"""Raven and Insights ship English-only names; show Arabic ones to Arabic users. Never blocks the page."""
+	try:
+		if not str(frappe.local.lang or "").startswith("ar"):
+			return
+		for a in bootinfo.get("app_data") or []:
+			if a.get("app_title") in AR_TILE_TITLES:
+				a["app_title"] = AR_TILE_TITLES[a["app_title"]]
+		for i in bootinfo.get("desktop_icons") or []:
+			if i.get("label") in ("Raven", "Insights"):
+				i["label"] = AR_TILE_TITLES[i["label"]]
+	except Exception:
+		pass
 
 
 def _apply_order(bootinfo):
