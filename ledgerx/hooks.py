@@ -35,6 +35,7 @@ app_include_js = [
 	f"/assets/ledgerx/js/ledgerx_ai.js?v={app_version}",
 	f"/assets/ledgerx/js/ledgerx_home_edit.js?v={app_version}",
 	f"/assets/ledgerx/js/ledgerx_meet.js?v={app_version}",
+	f"/assets/ledgerx/js/ledgerx_tree_labels.js?v={app_version}",
 ]
 
 # Item barcodes: label printing on the Item form and list.
