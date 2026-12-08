@@ -1276,3 +1276,24 @@ Dashboards from ERPNext and Frappe HR,لوحات من LedgerX والموارد �
 Frappe Framework,LedgerX
 Arrange icons,ترتيب الأيقونات
 Right-click an empty space on the home screen and choose Edit Layout.,كليك يمين على مساحة فاضية في الشاشة الرئيسية ثم اختر Edit Layout.
+Answer,الإجابة
+Cancel,إلغاء
+"Domain only, for example meet.jit.si or meet.yourcompany.com. A self-hosted server is recommended for real use.",اسم النطاق فقط، مثل meet.jit.si أو meet.yourcompany.com. يُنصح بخادم خاص بك للاستخدام الفعلي.
+Download,تنزيل
+Enabled,مفعّل
+Ended At,انتهى في
+Error,خطأ
+File Type,نوع الملف
+From console.anthropic.com. Stored encrypted; never shown again.,من console.anthropic.com. يُحفظ مشفراً ولا يظهر مرة أخرى.
+Instructions,التعليمات
+Leave empty to allow every signed-in user.,اتركه فارغاً للسماح لكل مستخدم مسجّل الدخول.
+"Optional notes about your business, added to every conversation.",ملاحظات اختيارية عن نشاطك، تُضاف إلى كل محادثة.
+People,الأشخاص
+Question,السؤال
+Reminded,تم التذكير
+Room,الغرفة
+Started At,بدأ في
+Status,الحالة
+Title,العنوان
+Type,النوع
+User,المستخدم
