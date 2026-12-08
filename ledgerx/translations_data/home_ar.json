@@ -15,5 +15,17 @@
  "New Task": "مهمة جديدة",
  "New Project": "مشروع جديد",
  "New Expense Claim": "مطالبة مصروفات جديدة",
- "New Material Request": "طلب مواد جديد"
+ "New Material Request": "طلب مواد جديد",
+ "Payments Made": "المدفوعات الصادرة",
+ "Purchases Billed": "المشتريات المفوترة",
+ "Payments Received": "المدفوعات الواردة",
+ "Sales Invoiced": "المبيعات المفوترة",
+ "Purchases to Bill": "مشتريات للفوترة",
+ "Purchases to Receive": "مشتريات للاستلام",
+ "Orders to Bill": "أوامر للفوترة",
+ "Orders to Deliver": "أوامر للتسليم",
+ "Open ToDos": "المهام المفتوحة",
+ "Overdue Sales Invoices": "فواتير المبيعات المتأخرة",
+ "Open Tasks": "المهام المفتوحة",
+ "Open Projects": "المشاريع المفتوحة"
 }
