@@ -59,6 +59,9 @@ def after_migrate():
 	apply_app_logos()
 	translate_insights_titles()
 	grant_insights_admin()
+	from ledgerx.currency_symbol import apply as fix_currency_symbols
+
+	fix_currency_symbols()
 
 
 # Pages whose permission role was once wrong. Frappe only writes a Page's roles when the page is first created, so an old
