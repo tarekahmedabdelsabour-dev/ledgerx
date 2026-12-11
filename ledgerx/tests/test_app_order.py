@@ -16,4 +16,5 @@ def test_missing_key_and_empty_order_are_safe():
 def test_default_order_lists_legal_and_every_app_once():
 	assert "ledgerx_legal" in boot.DEFAULT_ORDER
 	assert "ledgerx_trade" in boot.DEFAULT_ORDER
+	assert "ledgerx_laundry" in boot.DEFAULT_ORDER
 	assert len(boot.DEFAULT_ORDER) == len(set(boot.DEFAULT_ORDER))

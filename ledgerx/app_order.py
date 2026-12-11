@@ -7,7 +7,7 @@ Apps you do not list come after the listed ones, in their usual order. Remove th
 """
 
 DEFAULT_ORDER = [
-	"erpnext", "hrms", "ledgerx_sales", "crm", "ledgerx_legal", "ledgerx_trade", "ledgerx_fleet", "lending", "payment_network",
+	"erpnext", "hrms", "ledgerx_sales", "crm", "ledgerx_legal", "ledgerx_trade", "ledgerx_laundry", "ledgerx_fleet", "lending", "payment_network",
 	"ledgerx_tax", "ledgerx_store", "ledgerx_hotels", "ledgerx_hospital", "ledgerx_pharmacy", "ledgerx_education",
 	"ledgerx_realestate", "ledgerx_malls", "ledgerx_manufacturing", "ledgerx_showroom", "ledgerx_research",
 	"insights", "raven", "frappe",
