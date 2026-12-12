@@ -1,4 +1,4 @@
-__version__ = "1.9.78"
+__version__ = "1.9.79"
 
 
 def _enable_excel():
