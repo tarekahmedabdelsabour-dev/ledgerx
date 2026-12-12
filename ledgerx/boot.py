@@ -11,8 +11,11 @@ Nothing here lists apps one by one: any app installed later gets the LedgerX log
 
 import frappe
 
+from ledgerx import __version__
+
 BRAND = "LedgerX"
 MARK = "/assets/ledgerx/images/ledgerx-mark.svg"
+ICON_V = __version__  # tied to the version so a changed tile is fetched again, never read from the browser cache
 
 # Apps whose displayed *name* is replaced. ERPNext is the product the customer sees as LedgerX; HRMS
 # becomes "LedgerX HR" (shown as "الموارد البشرية" in Arabic) and Lending "LedgerX Lending" ("الإقراض والتمويل"), see translations/ar.csv. Other apps
@@ -57,14 +60,14 @@ def extend_bootinfo(bootinfo):
 
 		if name not in KEEP_LOGO_APPS:
 			icon = APP_ICONS.get(name)
-			app["app_logo_url"] = f"/assets/ledgerx/images/apps/{icon}.svg?v=1.9.54" if icon else MARK
+			app["app_logo_url"] = f"/assets/ledgerx/images/apps/{icon}.svg?v={ICON_V}" if icon else MARK
 
 	# The icon-grid home screen draws Desktop Icon rows, not app_data: give every module's tile (and a workspace
 	# tile that stands for the module itself) the same LedgerX tile, whatever logo the row was created with.
 	for ic in bootinfo.get("desktop_icons") or []:
 		icon = APP_ICONS.get(ic.get("app"))
 		if icon and ic.get("app") not in KEEP_LOGO_APPS and (ic.get("icon_type") == "App" or not ic.get("parent_icon")):
-			ic["logo_url"] = f"/assets/ledgerx/images/apps/{icon}.svg?v=1.9.54"
+			ic["logo_url"] = f"/assets/ledgerx/images/apps/{icon}.svg?v={ICON_V}"
 
 	_add_insights_tile(bootinfo)
 	_apply_order(bootinfo)
@@ -141,7 +144,7 @@ def _add_insights_tile(bootinfo):
 			entry["app_route"] = entry.get("app_route") or "/insights"
 			entry["app_title"] = entry.get("app_title") or "Insights"
 			entry["sequence_id"] = entry.get("sequence_id") or 900
-			entry["app_logo_url"] = "/assets/ledgerx/images/apps/insights.svg?v=1.9.54"
+			entry["app_logo_url"] = f"/assets/ledgerx/images/apps/insights.svg?v={ICON_V}"
 
 		# Arrangeable icon grid (only when the site uses it).
 		if "desktop_icons" not in bootinfo:
@@ -151,7 +154,7 @@ def _add_insights_tile(bootinfo):
 			return
 		icons.append(frappe._dict(
 			label="Insights", link="/insights", link_type="External", icon_type="Link",
-			logo_url="/assets/ledgerx/images/apps/insights.svg?v=1.9.54", hidden=0, standard=0, idx=9999, name="Insights", parent_icon=None,
+			logo_url=f"/assets/ledgerx/images/apps/insights.svg?v={ICON_V}", hidden=0, standard=0, idx=9999, name="Insights", parent_icon=None,
 		))
 		bootinfo["desktop_icons"] = icons
 	except Exception:

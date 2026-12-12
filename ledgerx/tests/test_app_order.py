@@ -18,3 +18,10 @@ def test_default_order_lists_legal_and_every_app_once():
 	assert "ledgerx_trade" in boot.DEFAULT_ORDER
 	assert "ledgerx_laundry" in boot.DEFAULT_ORDER
 	assert len(boot.DEFAULT_ORDER) == len(set(boot.DEFAULT_ORDER))
+
+
+def test_tile_logo_urls_follow_the_app_version_so_a_changed_icon_is_not_served_from_cache():
+	import os
+
+	src = open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "boot.py"), encoding="utf-8").read()
+	assert "?v=1.9.54" not in src and "?v={ICON_V}" in src and "ICON_V = __version__" in src
