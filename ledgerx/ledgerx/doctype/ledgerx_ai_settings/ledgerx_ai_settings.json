@@ -14,7 +14,10 @@
   "daily_limit",
   "allowed_role",
   "extra_section",
-  "instructions"
+  "instructions",
+  "scan_section",
+  "scan_enabled",
+  "scan_daily_limit"
  ],
  "fields": [
   {
@@ -75,6 +78,25 @@
    "label": "Extra Instructions",
    "fieldtype": "Small Text",
    "description": "Optional notes about your business, added to every conversation."
+  },
+  {
+   "fieldname": "scan_section",
+   "label": "Document Reading",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "scan_enabled",
+   "label": "Allow Reading Documents",
+   "fieldtype": "Check",
+   "default": "0",
+   "description": "The picture or PDF of the document is sent to Anthropic to be read. Off until you switch it on."
+  },
+  {
+   "fieldname": "scan_daily_limit",
+   "label": "Document Reads per User per Day",
+   "fieldtype": "Int",
+   "default": "50",
+   "description": "0 means no limit."
   }
  ],
  "permissions": [

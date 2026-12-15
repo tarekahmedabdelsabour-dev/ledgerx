@@ -299,3 +299,14 @@ def test_other_documents_have_no_draft():
 def test_every_draft_error_has_both_languages():
 	for code in engine.DRAFT_ERROR_CODES:
 		assert engine.draft_error_text(code, "ar") and engine.draft_error_text(code, "en")
+
+
+def test_every_api_message_has_both_languages():
+	assert engine.API_CODES
+	for code in engine.API_CODES:
+		ar, en = engine.api_text(code, "ar"), engine.api_text(code, "en")
+		assert ar and en and ar != en
+
+
+def test_api_text_falls_back_to_the_code():
+	assert engine.api_text("nope", "en") == "nope"

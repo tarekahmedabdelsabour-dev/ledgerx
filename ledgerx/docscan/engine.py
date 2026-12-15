@@ -328,3 +328,23 @@ def build_draft(doc_type, clean, review, company, today, scan_name):
 			draft["cheque_date"] = posting
 		return draft
 	raise DraftError("no_draft_for_type")
+
+
+# --- messages of the endpoints ------------------------------------------------------------------------------
+
+API_TEXT = {
+	"off": {"ar": "قراءة المستندات غير مفعّلة. اطلب من مدير النظام تفعيلها في إعدادات المساعد.", "en": "Document reading is off. Ask an administrator to switch it on in the assistant settings."},
+	"no_file": {"ar": "أرفق ملف المستند أولاً واحفظ.", "en": "Attach the document file and save first."},
+	"file_missing": {"ar": "الملف غير مرفق بهذا السجل. ارفعه من جديد.", "en": "The file is not attached to this record. Upload it again."},
+	"bad_file": {"ar": "نوع الملف غير مدعوم أو حجمه كبير. المسموح: صور (PNG, JPG, GIF, WEBP) حتى 5 ميجا، أو PDF حتى 20 ميجا.", "en": "The file type is not supported or it is too large. Allowed: images (PNG, JPG, GIF, WEBP) up to 5 MB, or PDF up to 20 MB."},
+	"limit": {"ar": "وصلت للحد اليومي لقراءة المستندات. جرّب بكرة.", "en": "You have reached the daily limit for reading documents. Try again tomorrow."},
+	"busy": {"ar": "الخدمة مشغولة الآن. جرّب بعد دقيقة.", "en": "The service is busy right now. Try again in a minute."},
+	"read_first": {"ar": "اقرأ المستند أولاً.", "en": "Read the document first."},
+	"already_done": {"ar": "تم إنشاء مسودة من هذا المستند بالفعل.", "en": "A draft was already created from this document."},
+	"no_rights": {"ar": "ليس لديك صلاحية إنشاء هذا السجل.", "en": "You do not have permission to create this record."},
+}
+API_CODES = tuple(API_TEXT)
+
+
+def api_text(code, lang):
+	return (API_TEXT.get(code) or {}).get("ar" if (lang or "ar").startswith("ar") else "en") or code

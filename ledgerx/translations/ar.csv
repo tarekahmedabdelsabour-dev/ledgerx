@@ -1297,3 +1297,51 @@ Status,الحالة
 Title,العنوان
 Type,النوع
 User,المستخدم
+LedgerX Document Scan,قراءة مستند
+LedgerX Document Scan Line,بند مستند مقروء
+Purchase Invoice,فاتورة شراء
+Bank Deposit,إيداع بنكي
+Other Document,مستند آخر
+Company,الشركة
+"A photo (PNG, JPG, GIF, WEBP, up to 5 MB) or a PDF (up to 20 MB).",صورة (PNG أو JPG أو GIF أو WEBP حتى 5 ميجا) أو ملف PDF (حتى 20 ميجا).
+New,جديد
+Read,تمت القراءة
+Draft Created,تم إنشاء مسودة
+What Was Read,ما تمت قراءته
+Check these against the picture and fix anything that is wrong.,قارن هذه البيانات بالصورة وصحّح أي خطأ.
+Party,الجهة
+Document Number,رقم المستند
+Document Date,تاريخ المستند
+Currency,العملة
+Total,الإجمالي
+Tax Total,إجمالي الضريبة
+Lines,البنود
+Pick what the draft needs. Nothing is posted until you open the draft and submit it yourself.,اختر ما تحتاجه المسودة. لن يُرحَّل شيء حتى تفتح المسودة وتعتمدها بنفسك.
+Supplier,المورّد
+Expense Account,حساب المصروف
+Bank Account,الحساب البنكي
+Counter Account,الحساب المقابل
+Result,النتيجة
+Warnings,تنبيهات
+Created Record Type,نوع السجل المنشأ
+Created Record,السجل المنشأ
+Technical Details,تفاصيل تقنية
+Raw Result,الناتج الخام
+Qty,الكمية
+Rate,السعر
+Amount,المبلغ
+Document Reading,قراءة المستندات
+Allow Reading Documents,السماح بقراءة المستندات
+The picture or PDF of the document is sent to Anthropic to be read. Off until you switch it on.,تُرسل صورة المستند أو ملف PDF إلى شركة Anthropic لقراءته. متوقفة حتى تفعّلها.
+Document Reads per User per Day,عدد قراءات المستندات لكل مستخدم يوميًا
+0 means no limit.,صفر يعني بلا حد.
+Read Document,قراءة المستند
+Create Draft,إنشاء مسودة
+Open Draft,فتح المسودة
+"A draft was created. Open it, check it and submit it yourself.",تم إنشاء مسودة. افتحها وراجعها واعتمدها بنفسك.
+Press Read Document. Check what was read before creating a draft.,اضغط «قراءة المستند». راجع ما قُرئ قبل إنشاء المسودة.
+Open the PDF,فتح ملف PDF
+Reading again replaces what is in the fields. Continue?,القراءة من جديد ستستبدل ما في الحقول. تكمل؟
+Reading the document...,جارٍ قراءة المستند...
+Creating the draft...,جارٍ إنشاء المسودة...
+Draft created: {0},تم إنشاء المسودة: {0}
