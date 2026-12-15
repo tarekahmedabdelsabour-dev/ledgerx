@@ -13,7 +13,8 @@ SCAN = "LedgerX Document Scan"
 SETTINGS = "LedgerX AI Settings"
 LOG_TAG = "document_scan"
 PER_MINUTE = 10
-SCAN_MAX_TOKENS = 4000  # a long invoice is many lines; the chat default would cut it off
+SCAN_MAX_TOKENS = 8000  # a long invoice is many lines; the chat default would cut it off
+DEFAULT_LIMIT = 50  # used when the setting was never saved (a Single reads as empty until then)
 DEFAULT_MODEL = "claude-sonnet-5-5"
 
 
@@ -35,13 +36,28 @@ def _reads(since):
 	return frappe.db.count("LedgerX AI Log", {"user": frappe.session.user, "tools_used": LOG_TAG, "creation": [">=", since]})
 
 
-def _log(name, usage, error=""):
+def _log(name, usage=None, error=""):
+	"""One AI-log row per read. Written BEFORE the paid call (so parallel clicks and failures are counted), filled after."""
 	try:
-		frappe.get_doc({
+		row = frappe.get_doc({
 			"doctype": "LedgerX AI Log", "user": frappe.session.user, "question": "[scan] %s" % name, "answer": "",
 			"tools_used": LOG_TAG, "input_tokens": (usage or {}).get("input", 0), "output_tokens": (usage or {}).get("output", 0),
 			"error": (error or "")[:500],
 		}).insert(ignore_permissions=True)
+		frappe.db.commit()
+		return row.name
+	except Exception:
+		frappe.log_error(title="LedgerX document scan log")
+		return None
+
+
+def _log_done(log_name, usage=None, error=""):
+	if not log_name:
+		return
+	try:
+		frappe.db.set_value("LedgerX AI Log", log_name, {
+			"input_tokens": (usage or {}).get("input", 0), "output_tokens": (usage or {}).get("output", 0), "error": (error or "")[:500],
+		}, update_modified=False)
 		frappe.db.commit()
 	except Exception:
 		frappe.log_error(title="LedgerX document scan log")
@@ -54,11 +70,11 @@ def _load_file(doc, lang):
 	fname = frappe.db.get_value("File", {"file_url": doc.file, "attached_to_doctype": SCAN, "attached_to_name": doc.name}, "name")
 	if not fname:
 		frappe.throw(engine.api_text("file_missing", lang))
-	data = frappe.get_doc("File", fname).get_content()
-	media_type = engine.sniff_media_type(data) if isinstance(data, (bytes, bytearray)) else None
+	data = engine.to_bytes(frappe.get_doc("File", fname).get_content())
+	media_type = engine.sniff_media_type(data)
 	if not media_type or not engine.size_ok(media_type, len(data)):
 		frappe.throw(engine.api_text("bad_file", lang))
-	return bytes(data), media_type
+	return data, media_type
 
 
 def _finish(doc, **values):
@@ -77,25 +93,30 @@ def read_document(name):
 	s, key = _gate(lang)
 	if doc.status == "Draft Created":
 		frappe.throw(engine.api_text("already_done", lang))
-	limit = int(s.scan_daily_limit or 0)
+	raw_limit = s.get("scan_daily_limit")
+	limit = DEFAULT_LIMIT if raw_limit in (None, "") else int(raw_limit)  # 0 means no limit, an empty setting means the default
 	if limit and _reads(nowdate()) >= limit:
 		frappe.throw(engine.api_text("limit", lang))
 	if _reads(add_to_date(now_datetime(), minutes=-1)) >= PER_MINUTE:
 		frappe.throw(engine.api_text("busy", lang))
 	data, media_type = _load_file(doc, lang)
 
+	log_name = _log(name, None, "pending")
+	keep = "Extracted" if doc.status == "Extracted" else "Failed"  # a failed re-read must not hide data already read
 	reader = provider.get_provider("anthropic", client.make_post(key), s.model or DEFAULT_MODEL, SCAN_MAX_TOKENS)
 	try:
 		fields, usage = reader.extract(data, media_type, doc.document_type, lang)
 	except AIError as e:
-		_log(name, None, "%s %s" % (e.kind, e.detail))
-		_finish(doc, status="Failed", error=message(e.kind, lang))
+		_log_done(log_name, None, "%s %s" % (e.kind, e.detail))
+		text = engine.api_text("too_long", lang) if e.kind == "cut" else message(e.kind, lang)
+		_finish(doc, status=keep, error=text)
 		return {"ok": False, "error": e.kind}
 	except Exception:
 		frappe.log_error(title="LedgerX document scan")
-		_log(name, None, "unexpected")
-		_finish(doc, status="Failed", error=message("bad", lang))
+		_log_done(log_name, None, "unexpected")
+		_finish(doc, status=keep, error=message("bad", lang))
 		return {"ok": False, "error": "bad"}
+	_log_done(log_name, usage)
 
 	clean = engine.normalize(fields)
 	company_currency = frappe.get_cached_value("Company", doc.company, "default_currency")
@@ -104,14 +125,16 @@ def read_document(name):
 		"party_name": clean["party_name"], "document_number": clean["document_number"], "document_date": clean["document_date"],
 		"currency": clean["currency"], "total": clean["total"], "tax_total": clean["tax_total"], "notes": clean["notes"],
 		"warnings": "\n".join(engine.warning_text(c, lang) for c in codes), "error": "",
-		"raw_result": json.dumps(fields, ensure_ascii=False, default=str)[:100000], "status": "Read",
+		"raw_result": json.dumps(fields, ensure_ascii=False, default=str)[:100000], "status": "Extracted",
 	}
-	if doc.document_type == "Purchase Invoice" and not doc.supplier and clean["party_name"] and frappe.has_permission("Supplier", "read"):
-		values["supplier"] = frappe.db.get_value("Supplier", {"supplier_name": clean["party_name"]}, "name")  # exact name only
+	if doc.document_type == "Purchase Invoice" and not doc.supplier and clean["party_name"]:
+		# a suggestion, only from suppliers this user may see, by exact name
+		found = frappe.get_list("Supplier", filters={"supplier_name": clean["party_name"]}, pluck="name", limit_page_length=1)
+		if found:
+			values["supplier"] = found[0]
 	doc.set("lines", [])
 	for line in clean["lines"]:
 		doc.append("lines", line)
-	_log(name, usage)
 	_finish(doc, **values)
 	return {"ok": True, "warnings": codes}
 
@@ -135,7 +158,7 @@ def create_draft(name):
 	status = frappe.db.get_value(SCAN, name, "status", for_update=True)  # a double click cannot make two drafts
 	if status == "Draft Created":
 		frappe.throw(engine.api_text("already_done", lang))
-	if status != "Read":
+	if status != "Extracted":
 		frappe.throw(engine.api_text("read_first", lang))
 	clean = engine.normalize({
 		"party_name": doc.party_name, "document_number": doc.document_number,
@@ -143,9 +166,13 @@ def create_draft(name):
 		"total": doc.total, "tax_total": doc.tax_total, "notes": doc.notes,
 		"lines": [{"description": r.description, "qty": r.qty, "rate": r.rate, "amount": r.amount} for r in doc.lines],
 	})
-	review = {"supplier": doc.supplier, "expense_account": doc.expense_account, "bank_account": doc.bank_account, "counter_account": doc.counter_account}
+	review = {
+		"supplier": doc.supplier, "expense_account": doc.expense_account, "bank_account": doc.bank_account,
+		"counter_account": doc.counter_account, "party_type": doc.party_type, "party": doc.party,
+	}
+	company_currency = frappe.get_cached_value("Company", doc.company, "default_currency")
 	try:
-		draft = engine.build_draft(doc.document_type, clean, review, doc.company, getdate(nowdate()), doc.name)
+		draft = engine.build_draft(doc.document_type, clean, review, doc.company, getdate(nowdate()), doc.name, company_currency)
 	except engine.DraftError as e:
 		frappe.throw(engine.draft_error_text(e.code, lang))
 	if not frappe.has_permission(draft["doctype"], "create"):
@@ -157,4 +184,4 @@ def create_draft(name):
 	new = frappe.get_doc(draft)
 	new.insert()  # permissions are checked; docstatus stays 0 (draft)
 	_finish(doc, status="Draft Created", created_doctype=new.doctype, created_name=new.name, error="")
-	return {"doctype": new.doctype, "name": new.name}
+	return {"doctype": new.doctype, "name": new.name, "tax_total": clean.get("tax_total") or 0}

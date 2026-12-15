@@ -27,6 +27,8 @@
   "expense_account",
   "bank_account",
   "counter_account",
+  "party_type",
+  "party",
   "result_section",
   "warnings",
   "error",
@@ -65,7 +67,7 @@
    "fieldname": "status",
    "label": "Status",
    "fieldtype": "Select",
-   "options": "New\nRead\nDraft Created\nFailed",
+   "options": "New\nExtracted\nDraft Created\nFailed",
    "default": "New",
    "read_only": 1,
    "in_list_view": 1,
@@ -84,7 +86,7 @@
   },
   {
    "fieldname": "party_name",
-   "label": "Party",
+   "label": "Name on Document",
    "fieldtype": "Data",
    "in_list_view": 1
   },
@@ -102,7 +104,8 @@
    "fieldname": "currency",
    "label": "Currency",
    "fieldtype": "Data",
-   "length": 10
+   "length": 10,
+   "description": "Clear this after you convert the amounts to the company currency."
   },
   {
    "fieldname": "column_break_1",
@@ -127,7 +130,7 @@
   },
   {
    "fieldname": "lines",
-   "label": "Lines",
+   "label": "Document Lines",
    "fieldtype": "Table",
    "options": "LedgerX Document Scan Line"
   },
@@ -166,8 +169,23 @@
    "depends_on": "eval:doc.document_type=='Bank Deposit'"
   },
   {
+   "fieldname": "party_type",
+   "label": "Counter Account Party Type",
+   "fieldtype": "Select",
+   "options": "\nCustomer\nSupplier\nEmployee",
+   "depends_on": "eval:doc.document_type=='Bank Deposit'",
+   "description": "Only when the counter account is Receivable or Payable."
+  },
+  {
+   "fieldname": "party",
+   "label": "Counter Account Party",
+   "fieldtype": "Dynamic Link",
+   "options": "party_type",
+   "depends_on": "eval:doc.document_type=='Bank Deposit' && doc.party_type"
+  },
+  {
    "fieldname": "result_section",
-   "label": "Result",
+   "label": "Outcome",
    "fieldtype": "Section Break"
   },
   {

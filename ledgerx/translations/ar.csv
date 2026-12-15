@@ -1305,23 +1305,19 @@ Other Document,مستند آخر
 Company,الشركة
 "A photo (PNG, JPG, GIF, WEBP, up to 5 MB) or a PDF (up to 20 MB).",صورة (PNG أو JPG أو GIF أو WEBP حتى 5 ميجا) أو ملف PDF (حتى 20 ميجا).
 New,جديد
-Read,تمت القراءة
 Draft Created,تم إنشاء مسودة
 What Was Read,ما تمت قراءته
 Check these against the picture and fix anything that is wrong.,قارن هذه البيانات بالصورة وصحّح أي خطأ.
-Party,الجهة
 Document Number,رقم المستند
 Document Date,تاريخ المستند
 Currency,العملة
 Total,الإجمالي
 Tax Total,إجمالي الضريبة
-Lines,البنود
 Pick what the draft needs. Nothing is posted until you open the draft and submit it yourself.,اختر ما تحتاجه المسودة. لن يُرحَّل شيء حتى تفتح المسودة وتعتمدها بنفسك.
 Supplier,المورّد
 Expense Account,حساب المصروف
 Bank Account,الحساب البنكي
 Counter Account,الحساب المقابل
-Result,النتيجة
 Warnings,تنبيهات
 Created Record Type,نوع السجل المنشأ
 Created Record,السجل المنشأ
@@ -1345,3 +1341,16 @@ Reading again replaces what is in the fields. Continue?,القراءة من جد
 Reading the document...,جارٍ قراءة المستند...
 Creating the draft...,جارٍ إنشاء المسودة...
 Draft created: {0},تم إنشاء المسودة: {0}
+Extracted,تم الاستخراج
+Name on Document,الاسم على المستند
+Outcome,النتيجة
+Document Lines,بنود المستند
+Clear this after you convert the amounts to the company currency.,امسح هذه الخانة بعد تحويل المبالغ إلى عملة الشركة.
+Counter Account Party Type,نوع طرف الحساب المقابل
+Counter Account Party,طرف الحساب المقابل
+Only when the counter account is Receivable or Payable.,فقط لو الحساب المقابل مدينون أو دائنون.
+Customer,عميل
+Employee,موظف
+Create a new scan for another file. This one was already read.,أنشئ قراءة جديدة لملف آخر. هذا الملف قُرئ بالفعل.
+You cannot use this file.,لا يمكنك استخدام هذا الملف.
+The tax printed on the document ({0}) is NOT in the draft. Add the tax template yourself before you submit it.,الضريبة المطبوعة على المستند ({0}) غير موجودة في المسودة. أضف قالب الضريبة بنفسك قبل الاعتماد.

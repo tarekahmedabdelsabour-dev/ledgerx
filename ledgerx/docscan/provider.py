@@ -24,7 +24,7 @@ class AnthropicVision:
 		}
 		resp = self.post(payload)
 		if resp.get("stop_reason") == "max_tokens":
-			raise AIError("bad", "answer cut off")
+			raise AIError("cut", "answer cut off")
 		call = next((b for b in resp.get("content") or [] if b.get("type") == "tool_use" and b.get("name") == engine.TOOL_NAME), None)
 		fields = call.get("input") if call else None
 		if not isinstance(fields, dict):

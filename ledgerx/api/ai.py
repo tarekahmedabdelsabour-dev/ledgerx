@@ -42,12 +42,20 @@ def _role_ok(s):
 	return not s.allowed_role or s.allowed_role in frappe.get_roles()
 
 
+def _count_chat(since):
+	"""The user's chat questions since a moment. Document reads (tagged document_scan) have their own limit."""
+	return frappe.db.sql(
+		"select count(*) from `tabLedgerX AI Log` where user=%s and creation>=%s and ifnull(tools_used,'')!='document_scan'",
+		(frappe.session.user, since),
+	)[0][0]
+
+
 def _used_today():
-	return frappe.db.count("LedgerX AI Log", {"user": frappe.session.user, "creation": [">=", nowdate()]})
+	return _count_chat(nowdate())
 
 
 def _used_last_minute():
-	return frappe.db.count("LedgerX AI Log", {"user": frappe.session.user, "creation": [">=", add_to_date(now_datetime(), minutes=-1)]})
+	return _count_chat(add_to_date(now_datetime(), minutes=-1))
 
 
 @frappe.whitelist()

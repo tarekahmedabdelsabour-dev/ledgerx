@@ -6,19 +6,20 @@ frappe.ui.form.on("LedgerX Document Scan", {
 
 	refresh(frm) {
 		render_preview(frm);
+		frm.set_intro("");
 		const done = frm.doc.status === "Draft Created";
 		if (!frm.is_new() && frm.doc.file && !done) {
 			frm.add_custom_button(__("Read Document"), () => read_document(frm));
 		}
-		if (frm.doc.status === "Read" && frm.doc.document_type !== "Other Document") {
+		if (frm.doc.status === "Extracted" && frm.doc.document_type !== "Other Document") {
 			frm.add_custom_button(__("Create Draft"), () => create_draft(frm)).addClass("btn-primary");
 		}
 		if (done && frm.doc.created_doctype && frm.doc.created_name) {
 			frm.add_custom_button(__("Open Draft"), () => frappe.set_route("Form", frm.doc.created_doctype, frm.doc.created_name));
 			frm.set_intro(__("A draft was created. Open it, check it and submit it yourself."), "green");
-		} else if (frm.doc.status === "Failed") {
-			frm.set_intro(frappe.utils.escape_html(frm.doc.error || ""), "red");
-		} else if (frm.doc.status === "Read" && frm.doc.warnings) {
+		} else if (frm.doc.error) {
+			frm.set_intro(frappe.utils.escape_html(frm.doc.error), "red");
+		} else if (frm.doc.status === "Extracted" && frm.doc.warnings) {
 			const items = frm.doc.warnings.split("\n").map((w) => "<li>" + frappe.utils.escape_html(w) + "</li>").join("");
 			frm.set_intro("<ul style='margin:0;padding-inline-start:18px'>" + items + "</ul>", "orange");
 		} else if (frm.doc.status === "New" && !frm.is_new() && frm.doc.file) {
@@ -35,7 +36,7 @@ function render_preview(frm) {
 	const wrap = frm.fields_dict.preview && frm.fields_dict.preview.$wrapper;
 	if (!wrap) return;
 	const url = frm.doc.file || "";
-	if (!/^\/(private\/)?files\//.test(url)) {
+	if (!/^\/(private\/)?files\/[^?#]*$/.test(url) || url.includes("..")) {
 		wrap.html("");
 		return;
 	}
@@ -65,7 +66,7 @@ function read_document(frm) {
 			freeze_message: __("Reading the document..."),
 		}).then(() => frm.reload_doc());
 	};
-	if (frm.doc.status === "Read") {
+	if (frm.doc.status === "Extracted") {
 		frappe.confirm(__("Reading again replaces what is in the fields. Continue?"), () => with_saved(frm, go));
 	} else {
 		with_saved(frm, go);
@@ -82,8 +83,11 @@ function create_draft(frm) {
 			freeze_message: __("Creating the draft..."),
 		}).then((r) => {
 			frm.reload_doc();
-			if (r.message) {
-				frappe.show_alert({ message: __("Draft created: {0}", [r.message.name]), indicator: "green" });
+			const m = r.message;
+			if (!m) return;
+			frappe.show_alert({ message: __("Draft created: {0}", [m.name]), indicator: "green" });
+			if (m.tax_total) {
+				frappe.msgprint(__("The tax printed on the document ({0}) is NOT in the draft. Add the tax template yourself before you submit it.", [m.tax_total]));
 			}
 		});
 	});
