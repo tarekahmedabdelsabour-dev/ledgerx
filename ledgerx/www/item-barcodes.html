@@ -50,40 +50,40 @@ table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}td,th{bo
 </div>
 <script>
 var CSRF = "{{ csrf_token }}";
-function $(i){return document.getElementById(i);}
+function el(i){return document.getElementById(i);}
 function call(m, args){
   return fetch("/api/method/ledgerx.barcodes." + m, {method: "POST", credentials: "same-origin", headers: {"Content-Type": "application/json", "X-Frappe-CSRF-Token": CSRF}, body: JSON.stringify(args || {})})
     .then(function (r) { return r.json().then(function (j) { if (!r.ok) { var t = ""; try { t = JSON.parse(j._server_messages)[0]; t = JSON.parse(t).message; } catch (e) { t = j.exc_type || r.status; } throw new Error(String(t).replace(/<[^>]+>/g, "")); } return j.message; }); });
 }
 function esc(s){return String(s).replace(/[&<>"]/g, function (c) { return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]; });}
 function check(){
-  return call("barcode_summary", {item_group: $("grp").value}).then(function (r) {
-    $("stat").innerHTML = "{{ _('Sales items') }}: <b>" + r.total + "</b> &nbsp; {{ _('Without a barcode') }}: <b>" + r.missing + "</b>";
-  }).catch(function (e) { $("stat").textContent = e.message; });
+  return call("barcode_summary", {item_group: el("grp").value}).then(function (r) {
+    el("stat").innerHTML = "{{ _('Sales items') }}: <b>" + r.total + "</b> &nbsp; {{ _('Without a barcode') }}: <b>" + r.missing + "</b>";
+  }).catch(function (e) { el("stat").textContent = e.message; });
 }
-$("chk").onclick = check; $("grp").onchange = function () { $("gen") && ($("gen").disabled = true); check(); };
-if ($("prev")) {
-  $("prev").onclick = function () {
-    $("out").className = "msg"; $("out").textContent = "...";
-    call("generate_barcodes", {item_group: $("grp").value, limit: $("lim").value, dry_run: 1}).then(function (r) {
+el("chk").onclick = check; el("grp").onchange = function () { el("gen") && (el("gen").disabled = true); check(); };
+if (el("prev")) {
+  el("prev").onclick = function () {
+    el("out").className = "msg"; el("out").textContent = "...";
+    call("generate_barcodes", {item_group: el("grp").value, limit: el("lim").value, dry_run: 1}).then(function (r) {
       var h = "{{ _('Would create') }}: <b>" + r.count + "</b>" + (r.remaining ? " &nbsp; ({{ _('still without a barcode after this run') }}: " + r.remaining + ")" : "");
       h += "<table>" + r.sample.map(function (x) { return "<tr><td>" + esc(x.item) + "</td><td>" + esc(x.barcode) + "</td></tr>"; }).join("") + "</table>";
-      $("out").innerHTML = h; $("gen").disabled = !r.count;
-    }).catch(function (e) { $("out").className = "msg err"; $("out").textContent = e.message; });
+      el("out").innerHTML = h; el("gen").disabled = !r.count;
+    }).catch(function (e) { el("out").className = "msg err"; el("out").textContent = e.message; });
   };
-  $("gen").onclick = function () {
+  el("gen").onclick = function () {
     if (!confirm("{{ _('Create the barcodes now? This changes the items.') }}")) return;
-    $("gen").disabled = true; $("out").textContent = "...";
-    call("generate_barcodes", {item_group: $("grp").value, limit: $("lim").value, dry_run: 0}).then(function (r) {
+    el("gen").disabled = true; el("out").textContent = "...";
+    call("generate_barcodes", {item_group: el("grp").value, limit: el("lim").value, dry_run: 0}).then(function (r) {
       var h = "<span class='ok'>{{ _('Created') }}: <b>" + r.count + "</b></span>" + (r.failed_count ? " &nbsp; <span class='err'>{{ _('Failed') }}: " + r.failed_count + "</span>" : "") + " &nbsp; {{ _('Still without a barcode') }}: " + r.remaining;
       if (r.failed && r.failed.length) h += "<table>" + r.failed.map(function (x) { return "<tr><td>" + esc(x.item) + "</td><td class='err'>" + esc(x.error) + "</td></tr>"; }).join("") + "</table>";
-      $("out").innerHTML = h; check();
-    }).catch(function (e) { $("out").className = "msg err"; $("out").textContent = e.message; });
+      el("out").innerHTML = h; check();
+    }).catch(function (e) { el("out").className = "msg err"; el("out").textContent = e.message; });
   };
 }
-$("prt").onclick = function () {
-  var q = "item_group=" + encodeURIComponent($("grp").value) + "&size=" + $("size").value + "&copies=" + $("cp").value + "&price_list=" + encodeURIComponent($("pl").value) + "&price=" + $("pr").value;
-  if (!$("grp").value && !confirm("{{ _('Print labels for ALL sales items (up to 500)?') }}")) return;
+el("prt").onclick = function () {
+  var q = "item_group=" + encodeURIComponent(el("grp").value) + "&size=" + el("size").value + "&copies=" + el("cp").value + "&price_list=" + encodeURIComponent(el("pl").value) + "&price=" + el("pr").value;
+  if (!el("grp").value && !confirm("{{ _('Print labels for ALL sales items (up to 500)?') }}")) return;
   window.open("/item-labels?" + q, "_blank");
 };
 check();
