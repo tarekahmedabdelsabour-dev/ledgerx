@@ -27,7 +27,10 @@ before_request = ["ledgerx.boot.patch_insights_titles"]
 # Frappe links plain (non-bundle) files without a version, so a browser may keep serving an old
 # copy after an update. The ?v= suffix is the app version: bump it in ledgerx/__init__.py with
 # every release and every browser fetches the new file on its own.
-app_include_css = f"/assets/ledgerx/css/ledgerx.css?v={app_version}"
+app_include_css = [
+	f"/assets/ledgerx/css/ledgerx.css?v={app_version}",
+	f"/assets/ledgerx/css/ledgerx_odoo.css?v={app_version}",
+]
 app_include_js = [
 	f"/assets/ledgerx/js/ledgerx.js?v={app_version}",
 	f"/assets/ledgerx/js/ledgerx_excel.js?v={app_version}",

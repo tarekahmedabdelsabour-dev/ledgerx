@@ -1,0 +1,73 @@
+/*
+ * LedgerX - "settings screen" look for forms (preview approved by the owner)
+ *
+ * Solid teal block for the open tab, full-width grey section bands, underline-only fields,
+ * squarish buttons. Colours come from the LedgerX palette defined in ledgerx.css.
+ *
+ * Scope, on purpose:
+ *   - light theme only (dark mode is not restyled);
+ *   - forms only: the top bar, the page header, the home menu and the sidebars stay as Frappe
+ *     draws them, and table cells keep their boxed inputs;
+ *   - nothing here touches printing.
+ * Turn it off: remove the ledgerx_odoo.css line from app_include_css in hooks.py.
+ */
+
+/* ---------- Tabs: a solid teal block for the open one ---------- */
+html[data-theme="light"] .form-tabs-list .form-tabs .nav-item .nav-link {
+	height: 48px;
+	margin: 0;
+	padding: 0 22px;
+	font-weight: 600;
+	font-size: 15px;
+	color: #3f4b5c;
+	background-color: transparent;
+	border-radius: 0;
+}
+
+html[data-theme="light"] .form-tabs-list .form-tabs .nav-item .nav-link.active {
+	background-color: var(--lx-teal-700);
+	color: #ffffff;
+	font-weight: 700;
+	border-bottom: 0;
+	padding-bottom: 0;
+}
+
+html[data-theme="light"] .form-tabs-list .form-tabs .nav-item .nav-link:focus-visible {
+	outline: 2px solid var(--lx-teal-700);
+	outline-offset: -2px;
+}
+
+/* ---------- Section headings: a grey band across the whole form ---------- */
+html[data-theme="light"] .form-section .section-head {
+	padding: 8px 16px;
+	background-color: #dde3ea;
+	color: #1b2b45;
+	font-size: 14px;
+	font-weight: 700;
+	border-radius: 0;
+}
+
+/* ---------- Fields: underline only (table cells keep their boxes) ---------- */
+html[data-theme="light"] .form-layout .form-control:not(.grid-row *) {
+	padding-inline: 0;
+	background-color: transparent;
+	border: 0;
+	border-bottom: 1px solid #8a96a6;
+	border-radius: 0;
+	box-shadow: none;
+}
+
+html[data-theme="light"] .form-layout .form-control:not(.grid-row *):focus {
+	border-bottom: 2px solid var(--lx-teal-700);
+	box-shadow: none;
+	background-color: transparent;
+}
+
+html[data-theme="light"] .form-layout .frappe-control:focus-within .control-label {
+	color: var(--lx-teal-700);
+}
+
+/* ---------- Buttons: squarish and solid ---------- */
+html[data-theme="light"] .btn {
+	border-radius: 4px;
+}
