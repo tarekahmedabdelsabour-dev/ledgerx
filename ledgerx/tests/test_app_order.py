@@ -18,6 +18,7 @@ def test_default_order_lists_legal_and_every_app_once():
 	assert "ledgerx_trade" in boot.DEFAULT_ORDER
 	assert "ledgerx_laundry" in boot.DEFAULT_ORDER
 	assert "ledgerx_employee" in boot.DEFAULT_ORDER
+	assert "ledgerx_scanner" in boot.DEFAULT_ORDER
 	assert len(boot.DEFAULT_ORDER) == len(set(boot.DEFAULT_ORDER))
 
 
@@ -34,3 +35,11 @@ def test_the_employee_portal_has_its_tile_icon():
 	root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 	assert '"ledgerx_employee": "employee"' in open(os.path.join(root, "boot.py"), encoding="utf-8").read()
 	assert os.path.exists(os.path.join(root, "public", "images", "apps", "employee.svg"))
+
+
+def test_scanner_app_has_its_icon_and_mapping():
+	import os
+
+	root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+	assert '"ledgerx_scanner": "scanner"' in open(os.path.join(root, "boot.py"), encoding="utf-8").read()
+	assert os.path.exists(os.path.join(root, "public", "images", "apps", "scanner.svg"))
