@@ -40,6 +40,39 @@ def test_kept_apps_are_left_alone_and_odd_entries_do_not_break():
 	rebrand_entries(None, name="name", title="title", logo="logo", renamed=RENAMED, icons=ICONS, mark=MARK, version="1", keep=())
 
 
-def test_boot_applies_it_to_the_setup_wizard_intro_data():
+def test_wrapped_get_apps_returns_branded_entries_and_is_marked():
+	from ledgerx.app_order import wrap_app_list
+
+	calls = []
+
+	def original(*args, **kwargs):
+		calls.append((args, kwargs))
+		return _entries()
+
+	wrapped = wrap_app_list(original, lambda entries: rebrand_entries(entries, name="name", title="title", logo="logo", renamed=RENAMED, icons=ICONS, mark=MARK, version="9.9", keep=()))
+	out = {e["name"]: e for e in wrapped(1, x=2)}
+	assert calls == [((1,), {"x": 2})]
+	assert out["erpnext"]["logo"].endswith("accounting.svg?v=9.9") and out["erpnext"]["title"] == "LedgerX"
+	assert wrapped._ledgerx_wrapped is True
+
+
+def test_wrapper_never_breaks_the_page():
+	from ledgerx.app_order import wrap_app_list
+
+	def boom(entries):
+		raise RuntimeError("x")
+
+	assert wrap_app_list(lambda: None, boom)() is None
+	assert wrap_app_list(lambda: [{"name": "a"}], boom)() == [{"name": "a"}]
+	failing = wrap_app_list(lambda: (_ for _ in ()).throw(ValueError("real error")), boom)
+	try:
+		failing()
+		raise AssertionError("the original's own errors must not be swallowed")
+	except ValueError:
+		pass
+
+
+def test_boot_wraps_get_apps_because_apps_data_is_built_after_the_boot_hooks():
 	src = open(os.path.join(PKG, "boot.py"), encoding="utf-8").read()
-	assert 'bootinfo.get("apps_data")' in src and "rebrand_entries(" in src
+	assert "wrap_app_list(" in src and "sys.modules" in src
+	assert 'bootinfo.get("apps_data")' not in src  # it does not exist yet when this hook runs

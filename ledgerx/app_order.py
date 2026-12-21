@@ -38,3 +38,20 @@ def rebrand_entries(entries, *, name, title, logo, renamed, icons, mark, version
 		if app not in keep:
 			icon = icons.get(app)
 			entry[logo] = f"/assets/ledgerx/images/apps/{icon}.svg?v={version}" if icon else mark
+
+
+def wrap_app_list(original, brand):
+	"""Return a drop-in for Frappe's `get_apps` whose result has been passed through `brand(entries)`.
+	Branding trouble never costs the page (the list is returned as it was); errors raised by `original`
+	itself are not swallowed. The wrapper is marked so it is never wrapped twice."""
+
+	def get_apps(*args, **kwargs):
+		entries = original(*args, **kwargs)
+		try:
+			brand(entries)
+		except Exception:
+			pass
+		return entries
+
+	get_apps._ledgerx_wrapped = True
+	return get_apps
