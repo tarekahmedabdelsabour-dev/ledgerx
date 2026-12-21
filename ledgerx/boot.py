@@ -62,6 +62,17 @@ def extend_bootinfo(bootinfo):
 			icon = APP_ICONS.get(name)
 			app["app_logo_url"] = f"/assets/ledgerx/images/apps/{icon}.svg?v={ICON_V}" if icon else MARK
 
+	# The setup wizard's welcome screen and the apps page draw `apps_data`, a second list with the same apps.
+	try:
+		from ledgerx.app_order import rebrand_entries
+
+		rebrand_entries(
+			(bootinfo.get("apps_data") or {}).get("apps"), name="name", title="title", logo="logo",
+			renamed=RENAMED_APPS, icons=APP_ICONS, mark=MARK, version=ICON_V, keep=KEEP_LOGO_APPS,
+		)
+	except Exception:
+		pass
+
 	# The icon-grid home screen draws Desktop Icon rows, not app_data: give every module's tile (and a workspace
 	# tile that stands for the module itself) the same LedgerX tile, whatever logo the row was created with.
 	for ic in bootinfo.get("desktop_icons") or []:

@@ -21,3 +21,20 @@ def order_items(items, key, order):
 	rank = {name: i for i, name in enumerate(order)}
 	big = len(rank)
 	return sorted(items, key=lambda it: rank.get(it.get(key), big))
+
+
+def rebrand_entries(entries, *, name, title, logo, renamed, icons, mark, version, keep):
+	"""Give each app entry the LedgerX title and tile (pure; mutates `entries`). `name`/`title`/`logo` are the
+	key names of that list: Frappe's boot uses app_name/app_title/app_logo_url for the home screen but
+	name/title/logo for the setup wizard's intro. Anything that is not a dict is skipped."""
+	for entry in entries or []:
+		if not isinstance(entry, dict):
+			continue
+		app = entry.get(name)
+		if not app:
+			continue
+		if app in renamed:
+			entry[title] = renamed[app]
+		if app not in keep:
+			icon = icons.get(app)
+			entry[logo] = f"/assets/ledgerx/images/apps/{icon}.svg?v={version}" if icon else mark
