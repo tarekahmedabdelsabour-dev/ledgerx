@@ -43,3 +43,12 @@ def test_scanner_app_has_its_icon_and_mapping():
 	root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 	assert '"ledgerx_scanner": "scanner"' in open(os.path.join(root, "boot.py"), encoding="utf-8").read()
 	assert os.path.exists(os.path.join(root, "public", "images", "apps", "scanner.svg"))
+
+
+def test_qr_app_has_its_icon_mapping_and_place_in_the_order():
+	import os
+
+	root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+	assert '"ledgerx_qr": "qr"' in open(os.path.join(root, "boot.py"), encoding="utf-8").read()
+	assert os.path.exists(os.path.join(root, "public", "images", "apps", "qr.svg"))
+	assert "ledgerx_qr" in boot.DEFAULT_ORDER
