@@ -6,6 +6,8 @@ Apps you do not list come after the listed ones, in their usual order. Remove th
     bench --site mysite.localhost set-config ledgerx_app_order null
 """
 
+import functools
+
 DEFAULT_ORDER = [
 	"erpnext", "hrms", "ledgerx_employee", "ledgerx_sales", "crm", "ledgerx_legal", "ledgerx_trade", "ledgerx_laundry", "ledgerx_scanner", "ledgerx_qr", "ledgerx_fleet", "lending", "payment_network",
 	"ledgerx_tax", "ledgerx_store", "ledgerx_hotels", "ledgerx_hospital", "ledgerx_pharmacy", "ledgerx_education",
@@ -45,6 +47,7 @@ def wrap_app_list(original, brand):
 	Branding trouble never costs the page (the list is returned as it was); errors raised by `original`
 	itself are not swallowed. The wrapper is marked so it is never wrapped twice."""
 
+	@functools.wraps(original)  # inspect.signature then shows Frappe the original's parameters, not **kwargs
 	def get_apps(*args, **kwargs):
 		entries = original(*args, **kwargs)
 		try:

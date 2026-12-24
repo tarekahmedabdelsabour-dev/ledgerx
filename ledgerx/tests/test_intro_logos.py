@@ -127,3 +127,23 @@ def test_a_function_that_was_never_whitelisted_stays_unlisted():
 		else:
 			sys.modules["frappe"] = saved
 	assert wrapped not in fake.whitelisted
+
+
+def test_the_wrapper_shows_frappe_the_same_parameters_as_the_original():
+	"""Frappe passes an HTTP call only the arguments the function declares (inspect.signature). A wrapper that
+	declares **kwargs makes it pass everything, including 'cmd', and get_apps() fails on it."""
+	import inspect
+
+	from ledgerx.app_order import wrap_app_list
+
+	def original():
+		return [{"name": "a"}]
+
+	wrapped = wrap_app_list(original, lambda e: None)
+	assert list(inspect.signature(wrapped).parameters) == []
+	assert wrapped() == [{"name": "a"}]
+
+	def with_args(a, b=2):
+		return a + b
+
+	assert list(inspect.signature(wrap_app_list(with_args, lambda e: None)).parameters) == ["a", "b"]
