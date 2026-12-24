@@ -54,4 +54,26 @@ def wrap_app_list(original, brand):
 		return entries
 
 	get_apps._ledgerx_wrapped = True
+	_mirror_whitelist(original, get_apps)
 	return get_apps
+
+
+def _mirror_whitelist(original, wrapper):
+	"""Frappe only serves functions it has in `frappe.whitelisted`. `get_apps` is called over HTTP by the app
+	switcher, so the stand-in must be listed with the same rights (guests, xss-safe, allowed methods) as the
+	function it replaces, or the desk answers "not permitted: ledgerx.app_order.get_apps is not in the whitelist"."""
+	try:
+		import frappe
+
+		if original not in frappe.whitelisted:
+			return
+		frappe.whitelisted.add(wrapper)
+		if original in frappe.guest_methods:
+			frappe.guest_methods.add(wrapper)
+		if original in frappe.xss_safe_methods:
+			frappe.xss_safe_methods.add(wrapper)
+		methods = frappe.allowed_http_methods_for_whitelisted_func.get(original)
+		if methods is not None:
+			frappe.allowed_http_methods_for_whitelisted_func[wrapper] = methods
+	except Exception:
+		pass

@@ -76,3 +76,54 @@ def test_boot_wraps_get_apps_because_apps_data_is_built_after_the_boot_hooks():
 	src = open(os.path.join(PKG, "boot.py"), encoding="utf-8").read()
 	assert "wrap_app_list(" in src and "sys.modules" in src
 	assert 'bootinfo.get("apps_data")' not in src  # it does not exist yet when this hook runs
+
+
+def test_the_wrapper_is_whitelisted_exactly_like_the_function_it_replaces():
+	"""Frappe's HTTP layer refuses any function that is not in frappe.whitelisted ("not in the whitelist"):
+	the app switcher calls frappe.apps.get_apps over HTTP and gets our wrapper."""
+	import sys
+	import types
+
+	from ledgerx.app_order import wrap_app_list
+
+	fake = types.ModuleType("frappe")
+	original = lambda: [{"name": "a"}]  # noqa: E731
+	other = lambda: None  # noqa: E731
+	fake.whitelisted = {original, other}
+	fake.guest_methods = {original}
+	fake.xss_safe_methods = {original}
+	fake.allowed_http_methods_for_whitelisted_func = {original: ("GET", "QUERY"), other: ("POST",)}
+	saved = sys.modules.get("frappe")
+	sys.modules["frappe"] = fake
+	try:
+		wrapped = wrap_app_list(original, lambda e: None)
+	finally:
+		if saved is None:
+			sys.modules.pop("frappe", None)
+		else:
+			sys.modules["frappe"] = saved
+	assert wrapped in fake.whitelisted and wrapped in fake.guest_methods and wrapped in fake.xss_safe_methods
+	assert fake.allowed_http_methods_for_whitelisted_func[wrapped] == ("GET", "QUERY")
+
+
+def test_a_function_that_was_never_whitelisted_stays_unlisted():
+	import sys
+	import types
+
+	from ledgerx.app_order import wrap_app_list
+
+	fake = types.ModuleType("frappe")
+	fake.whitelisted = set()
+	fake.guest_methods = set()
+	fake.xss_safe_methods = set()
+	fake.allowed_http_methods_for_whitelisted_func = {}
+	saved = sys.modules.get("frappe")
+	sys.modules["frappe"] = fake
+	try:
+		wrapped = wrap_app_list(lambda: [], lambda e: None)
+	finally:
+		if saved is None:
+			sys.modules.pop("frappe", None)
+		else:
+			sys.modules["frappe"] = saved
+	assert wrapped not in fake.whitelisted
