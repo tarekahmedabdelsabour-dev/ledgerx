@@ -1,5 +1,5 @@
-:root{--bg:#fff;--fg:#1c2733;--mut:#5f6f7f;--line:#e3e9ef;--card:#f6f9fb;--pri:#671c60;--acc:#a24aa6;--gold:#d4a94f;--code:#eef3f7;--hl:#fff3cd}
-:root[data-theme=dark]{--bg:#0f1720;--fg:#e3eaf1;--mut:#93a3b3;--line:#233140;--card:#162231;--pri:#d9a8db;--acc:#c07cc2;--code:#1a2838;--hl:#4a3d10}
+:root{--bg:#fff;--fg:#301f2f;--mut:#7b6379;--line:#ede5ec;--card:#faf7fa;--pri:#671c60;--acc:#a24aa6;--gold:#d4a94f;--code:#f5f0f5;--hl:#fff3cd}
+:root[data-theme=dark]{--bg:#1e111d;--fg:#eee6ee;--mut:#ad99ab;--line:#3c273b;--card:#2e192c;--pri:#d9a8db;--acc:#c07cc2;--code:#341e32;--hl:#4a3d10}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:76px}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.85 "Segoe UI",Tahoma,"Noto Naskh Arabic",system-ui,sans-serif}
 a{color:var(--pri)}
@@ -10,7 +10,7 @@ a{color:var(--pri)}
 kbd{font:12px monospace;border:1px solid var(--line);border-radius:5px;padding:1px 6px;background:var(--bg)}
 .top-actions{display:flex;gap:8px;align-items:center}
 .app-link{padding:7px 14px;border-radius:9px;background:var(--pri);color:#fff;text-decoration:none;font-size:14px;white-space:nowrap}
-:root[data-theme=dark] .app-link{color:#0f1720}
+:root[data-theme=dark] .app-link{color:#1e111d}
 .top-actions{flex-shrink:0}.icon-btn{border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:9px;min-width:36px;height:36px;cursor:pointer;font:600 13px inherit}
 .only-mobile{display:none}
 .layout{display:grid;grid-template-columns:280px minmax(0,1fr) 220px;max-width:1500px;margin:0 auto}

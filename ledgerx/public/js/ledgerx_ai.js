@@ -45,19 +45,19 @@
 		"background:linear-gradient(135deg,#4a1d49,#671c60);box-shadow:0 6px 18px rgba(36,11,34,.35);display:flex;align-items:center;justify-content:center}",
 		"#lx-ai-fab:focus-visible{outline:3px solid #a24aa6;outline-offset:2px}",
 		"#lx-ai-fab.lx-up{bottom:64px}",
-		"#lx-ai{--bg:#fff;--fg:#0f172a;--mut:#64748b;--line:#e2e8f0;--soft:#f1f5f9;--me:#671c60;--mefg:#fff;position:fixed;bottom:80px;inset-inline-end:16px;z-index:10001;width:min(440px,calc(100vw - 24px));height:min(640px,calc(100vh - 110px));",
+		"#lx-ai{--bg:#fff;--fg:#271225;--mut:#866984;--line:#ede5ec;--soft:#f7f3f7;--me:#671c60;--mefg:#fff;position:fixed;bottom:80px;inset-inline-end:16px;z-index:10001;width:min(440px,calc(100vw - 24px));height:min(640px,calc(100vh - 110px));",
 		"background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.28);display:none;flex-direction:column;overflow:hidden;font:14px/1.55 system-ui,Tahoma,sans-serif}",
 		"#lx-ai.lx-up{bottom:128px;height:min(640px,calc(100vh - 150px))}",
 		"#lx-ai.on{display:flex}",
-		"@media (prefers-color-scheme:dark){#lx-ai{--bg:#0f1b33;--fg:#e5edf8;--mut:#94a3b8;--line:#1e3358;--soft:#16264a}}",
-		"[data-theme=dark] #lx-ai{--bg:#0f1b33;--fg:#e5edf8;--mut:#94a3b8;--line:#1e3358;--soft:#16264a}",
+		"@media (prefers-color-scheme:dark){#lx-ai{--bg:#2f142c;--fg:#f4e9f3;--mut:#b19baf;--line:#51254d;--soft:#441c40}}",
+		"[data-theme=dark] #lx-ai{--bg:#2f142c;--fg:#f4e9f3;--mut:#b19baf;--line:#51254d;--soft:#441c40}",
 		".lx-ai-h{display:flex;align-items:center;gap:8px;padding:10px 14px;background:linear-gradient(135deg,#4a1d49,#671c60);color:#fff;font-weight:600}",
 		".lx-ai-h span{flex:1}.lx-ai-h button{background:transparent;border:0;color:#fff;cursor:pointer;font-size:13px;opacity:.85;padding:4px 6px;border-radius:6px}",
 		".lx-ai-h button:hover{opacity:1;background:rgba(255,255,255,.15)}",
 		".lx-ai-b{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:10px}",
 		".lx-m{max-width:92%;padding:8px 12px;border-radius:12px;word-wrap:break-word;overflow-wrap:anywhere}",
 		".lx-m.u{align-self:flex-start;background:var(--me);color:var(--mefg)}.lx-m.a{align-self:flex-start;background:var(--soft)}",
-		".lx-m p{margin:0 0 6px}.lx-m p:last-child{margin:0}.lx-m ul{margin:4px 0;padding-inline-start:20px}.lx-m code{background:rgba(100,116,139,.2);padding:0 4px;border-radius:4px}",
+		".lx-m p{margin:0 0 6px}.lx-m p:last-child{margin:0}.lx-m ul{margin:4px 0;padding-inline-start:20px}.lx-m code{background:rgba(134, 105, 132,.2);padding:0 4px;border-radius:4px}",
 		".lx-t{width:100%;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg)}",
 		".lx-t h4{margin:0;padding:6px 10px;font-size:13px;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line)}.lx-t h4 span{flex:1}",
 		".lx-t h4 button{border:1px solid var(--line);background:var(--soft);color:var(--fg);border-radius:6px;font-size:12px;cursor:pointer;padding:2px 8px}",
@@ -95,7 +95,7 @@
 	}
 
 	// ---- chart ----------------------------------------------------------------------------------------------
-	var COLORS = ["#671c60", "#4a1d49", "#a24aa6", "#6366F1", "#F59E0B", "#E11D48", "#64748B", "#84CC16"];
+	var COLORS = ["#671c60", "#4a1d49", "#a24aa6", "#d084ca", "#F59E0B", "#E11D48", "#866984", "#84CC16"];
 	function chart(block) {
 		var c = block.chart; if (!c) return null;
 		var rows = block.rows.slice(0, c.type === "pie" ? 8 : 24), labels = rows.map(function (r) { return String(r[c.label]); }), vals = rows.map(function (r) { return Number(r[c.values]) || 0; });

@@ -7,13 +7,13 @@ app_description = "LedgerX - branding and interface layer"
 app_email = "hello@ledgerx.local"
 app_license = "mit"
 app_icon = "fa fa-book"
-app_color = "#0F766E"
+app_color = "#671C60"
 
 # LedgerX sits on top of ERPNext: install erpnext first, then this app.
 required_apps = ["erpnext"]
 
 # Logo used by the desk (apps screen, sidebar header) and as the fallback brand logo.
-app_logo_url = "/assets/ledgerx/images/ledgerx-logo.svg"
+app_logo_url = f"/assets/ledgerx/images/ledgerx-logo.svg?v={app_version}"
 
 # LedgerX has no apps-screen tile of its own on purpose: ERPNext's tile is shown as LedgerX
 # instead (name + logo), see ledgerx/boot.py. A second tile would open the same screen.
@@ -52,8 +52,8 @@ web_include_js = [f"/assets/ledgerx/js/ledgerx_lang.js?v={app_version}"]
 # Branding on the login page / website. Later apps override earlier ones for the same key,
 # so these replace the values ERPNext declares in its own hooks.
 website_context = {
-	"favicon": "/assets/ledgerx/images/ledgerx-favicon.svg",
-	"splash_image": "/assets/ledgerx/images/ledgerx-logo.svg",
+	"favicon": f"/assets/ledgerx/images/ledgerx-favicon.svg?v={app_version}",
+	"splash_image": f"/assets/ledgerx/images/ledgerx-logo.svg?v={app_version}",
 }
 
 # Apply the branding records (Website Settings, Navbar Settings, System Settings)

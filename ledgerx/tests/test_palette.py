@@ -7,8 +7,9 @@ PKG = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PUB = os.path.join(PKG, "public")
 
 OLD = ("0b2a5b", "0b5e78", "14b8a6", "0f766e", "0d9488", "115e59", "071a3a", "f0fdfa", "ccfbf1",
-       "99f6e4", "ffd166", "f5a524", "e39a0b", "0a1a33", "12335a", "0f2a4a", "1d3557", "2a4a73", "f3f8fa")
-THEME_FILES = ("css/ledgerx.css", "css/ledgerx_web.css", "css/ledgerx_odoo.css", "js/ledgerx_ai.js", "js/ledgerx_lang.js", "docs/docs.css")
+       "99f6e4", "ffd166", "f5a524", "e39a0b", "0a1a33", "12335a", "0f2a4a", "1d3557", "2a4a73", "f3f8fa", "1d4ed8", "0f172a", "1e3358", "16264a", "0f1b33")
+THEME_FILES = ("css/ledgerx.css", "css/ledgerx_web.css", "css/ledgerx_odoo.css", "js/ledgerx_ai.js", "js/ledgerx_lang.js", "docs/docs.css",
+               "js/ledgerx_meet.js", "js/ledgerx_portal_meet.js", "js/ledgerx_raven.js", "js/ledgerx_crm.js")
 LOGOS = ("ledgerx-logo.svg", "ledgerx-logo-light.svg", "ledgerx-mark.svg", "ledgerx-favicon.svg")
 
 
@@ -68,3 +69,28 @@ def test_primary_button_text_is_readable_in_both_themes():
 	assert _ratio("#240b22", "#c07cc2") >= 4.5        # dark: plum on light purple
 	assert _ratio("#671c60", "#ffffff") >= 4.5        # links on white
 	assert _ratio("#c07cc2", "#1c0d1b") >= 4.5        # links on the dark surface
+
+
+def _src(*parts):
+	with open(os.path.join(PKG, *parts), encoding="utf-8") as f:
+		return f.read()
+
+
+def test_every_branding_path_carries_the_version_so_a_cached_old_logo_is_never_shown():
+	"""The navbar mark is stored by path in Navbar Settings; the browser keeps an unchanged URL for days."""
+	install = _src("install.py")
+	for name in ("LOGO", "MARK", "FAVICON"):
+		line = re.search(r"^%s = (.+)$" % name, install, re.M).group(1)
+		assert "?v=" in line and "__version__" in line, (name, line)
+	hooks = _src("hooks.py")
+	assert re.search(r'app_logo_url = f?"[^"]*\?v=', hooks)
+	assert hooks.count("?v=") >= 3          # logo + favicon + splash
+
+
+def test_the_app_colour_in_hooks_is_the_new_purple():
+	assert 'app_color = "#671C60"' in _src("hooks.py")
+
+
+def test_the_fallback_mark_and_the_crm_favicon_are_versioned_too():
+	assert re.search(r'^MARK = f".*ledgerx-mark\.svg\?v=', _src("boot.py"), re.M)
+	assert 'ledgerx-favicon.svg?v=' in _src("crm_branding.py")

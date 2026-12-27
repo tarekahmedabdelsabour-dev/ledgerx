@@ -35,7 +35,7 @@ def inject(html):
 		return html
 	v = __version__.encode()
 	tail = (
-		b'<link rel="icon" href="/assets/ledgerx/images/ledgerx-favicon.svg">'
+		b'<link rel="icon" href="/assets/ledgerx/images/ledgerx-favicon.svg?v=' + v + b'">'
 		b'<link rel="stylesheet" href="/assets/ledgerx/css/ledgerx_crm.css?v=' + v + b'">'
 		b'<script src="/assets/ledgerx/js/ledgerx_crm.js?v=' + v + b'" defer></script>'
 		b'<script src="/assets/ledgerx/js/ledgerx_lang.js?v=' + v + b'" defer></script>'

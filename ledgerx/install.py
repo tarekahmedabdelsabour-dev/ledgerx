@@ -8,9 +8,13 @@ import os
 
 import frappe
 
-LOGO = "/assets/ledgerx/images/ledgerx-logo.svg"
-MARK = "/assets/ledgerx/images/ledgerx-mark.svg"
-FAVICON = "/assets/ledgerx/images/ledgerx-favicon.svg"
+from ledgerx import __version__
+
+# The version rides on every path: the paths are stored in the settings records, and a browser keeps
+# an unchanged URL (and so the old logo) for days after the file itself changed.
+LOGO = f"/assets/ledgerx/images/ledgerx-logo.svg?v={__version__}"
+MARK = f"/assets/ledgerx/images/ledgerx-mark.svg?v={__version__}"
+FAVICON = f"/assets/ledgerx/images/ledgerx-favicon.svg?v={__version__}"
 
 BRANDING = {
 	"Website Settings": {

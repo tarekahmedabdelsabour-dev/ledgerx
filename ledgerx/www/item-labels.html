@@ -3,12 +3,12 @@
 {% block footer %}{% endblock %}
 {% block page_content %}
 <style>
-body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#eef2f5}
+body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#f4eff3}
 .bar{padding:10px 16px;background:#4a1d49;color:#fff;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 .bar button{padding:6px 16px;border:0;border-radius:6px;font:inherit;cursor:pointer}
 .note{padding:8px 16px;background:#fff7e0;color:#7a5200;font-size:13px}
 .sheet{display:flex;flex-wrap:wrap;gap:6px;padding:12px}
-.label{width:{{ label_w }}mm;height:{{ label_h }}mm;background:#fff;border:1px dashed #9aa;padding:1.5mm;box-sizing:border-box;text-align:center;overflow:hidden;page-break-inside:avoid;display:flex;flex-direction:column;justify-content:space-between}
+.label{width:{{ label_w }}mm;height:{{ label_h }}mm;background:#fff;border:1px dashed #a79ca6;padding:1.5mm;box-sizing:border-box;text-align:center;overflow:hidden;page-break-inside:avoid;display:flex;flex-direction:column;justify-content:space-between}
 .label .t{font-weight:700;font-size:{% if label_h < 30 %}8{% else %}10{% endif %}pt;line-height:1.1;max-height:{{ (label_h * 0.28)|round|int }}mm;overflow:hidden}
 .label .p{font-weight:700;font-size:{% if label_h < 30 %}10{% else %}13{% endif %}pt}
 .label svg{width:100%;height:{{ (label_h * 0.42)|round|int }}mm}

@@ -19,7 +19,7 @@ html[data-theme="light"] .form-tabs-list .form-tabs .nav-item .nav-link {
 	padding: 0 22px;
 	font-weight: 600;
 	font-size: 15px;
-	color: #3f4b5c;
+	color: #584357;
 	background-color: transparent;
 	border-radius: 0;
 }
@@ -40,8 +40,8 @@ html[data-theme="light"] .form-tabs-list .form-tabs .nav-item .nav-link:focus-vi
 /* ---------- Section headings: a grey band across the whole form ---------- */
 html[data-theme="light"] .form-section .section-head {
 	padding: 8px 16px;
-	background-color: #dde3ea;
-	color: #1b2b45;
+	background-color: #e7e0e7;
+	color: #40203d;
 	font-size: 14px;
 	font-weight: 700;
 	border-radius: 0;
@@ -52,7 +52,7 @@ html[data-theme="light"] .form-layout .form-control:not(.grid-row *) {
 	padding-inline: 0;
 	background-color: transparent;
 	border: 0;
-	border-bottom: 1px solid #8a96a6;
+	border-bottom: 1px solid #a38da1;
 	border-radius: 0;
 	box-shadow: none;
 }

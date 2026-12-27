@@ -173,7 +173,7 @@
 		a.rel = "noopener";
 		a.title = ar ? "دليل LedgerX" : "LedgerX Docs";
 		a.textContent = ar ? "الدليل" : "Docs";
-		a.style.cssText = "position:fixed;bottom:16px;inset-inline-end:16px;z-index:9999;background:#0B5E78;color:#fff;" +
+		a.style.cssText = "position:fixed;bottom:16px;inset-inline-end:16px;z-index:9999;background:#671c60;color:#fff;" +
 			"padding:8px 16px;border-radius:999px;font:600 13px system-ui,Tahoma,sans-serif;text-decoration:none;" +
 			"box-shadow:0 4px 14px rgba(0,0,0,.25)";
 		document.body.appendChild(a);

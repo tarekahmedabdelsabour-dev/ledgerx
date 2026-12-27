@@ -42,7 +42,7 @@
 		b.title = __("Calls and meetings");
 		b.setAttribute("aria-label", __("Calls and meetings"));
 		b.style.cssText = "position:fixed;bottom:76px;inset-inline-end:20px;z-index:10000;width:44px;height:44px;border-radius:50%;border:0;cursor:pointer;padding:0;" +
-			"background:#0F766E;box-shadow:0 4px 14px rgba(7,26,58,.3);display:flex;align-items:center;justify-content:center";
+			"background:#671c60;box-shadow:0 4px 14px rgba(36, 11, 34,.3);display:flex;align-items:center;justify-content:center";
 		b.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>';
 		b.onclick = function () { frappe.set_route("ledgerx-meet"); };
 		document.body.appendChild(b);
@@ -56,7 +56,7 @@
 		b.title = __("Chat");
 		b.setAttribute("aria-label", __("Chat"));
 		b.style.cssText = "position:fixed;bottom:128px;inset-inline-end:20px;z-index:10000;width:44px;height:44px;border-radius:50%;border:0;cursor:pointer;padding:0;" +
-			"background:#1D4ED8;box-shadow:0 4px 14px rgba(7,26,58,.3);display:flex;align-items:center;justify-content:center";
+			"background:#c134b5;box-shadow:0 4px 14px rgba(36, 11, 34,.3);display:flex;align-items:center;justify-content:center";
 		b.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>';
 		b.onclick = function () { window.open("/raven", "_blank"); };
 		document.body.appendChild(b);

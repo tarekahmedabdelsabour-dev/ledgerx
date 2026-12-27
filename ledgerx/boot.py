@@ -14,8 +14,8 @@ import frappe
 from ledgerx import __version__
 
 BRAND = "LedgerX"
-MARK = "/assets/ledgerx/images/ledgerx-mark.svg"
 ICON_V = __version__  # tied to the version so a changed tile is fetched again, never read from the browser cache
+MARK = f"/assets/ledgerx/images/ledgerx-mark.svg?v={ICON_V}"
 
 # Apps whose displayed *name* is replaced. ERPNext is the product the customer sees as LedgerX; HRMS
 # becomes "LedgerX HR" (shown as "الموارد البشرية" in Arabic) and Lending "LedgerX Lending" ("الإقراض والتمويل"), see translations/ar.csv. Other apps
