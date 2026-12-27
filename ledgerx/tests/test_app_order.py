@@ -52,3 +52,14 @@ def test_qr_app_has_its_icon_mapping_and_place_in_the_order():
 	assert '"ledgerx_qr": "qr"' in open(os.path.join(root, "boot.py"), encoding="utf-8").read()
 	assert os.path.exists(os.path.join(root, "public", "images", "apps", "qr.svg"))
 	assert "ledgerx_qr" in boot.DEFAULT_ORDER
+
+
+def test_mobile_app_has_its_icon_mapping_and_place_in_the_order():
+	import os
+
+	root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+	assert '"ledgerx_mobile": "mobile"' in open(os.path.join(root, "boot.py"), encoding="utf-8").read()
+	svg = open(os.path.join(root, "public", "images", "apps", "mobile.svg"), encoding="utf-8").read()
+	assert svg.startswith("<svg") and 'aria-label="Mobile Apps"' in svg
+	assert "ledgerx_mobile" in boot.DEFAULT_ORDER
+	assert boot.DEFAULT_ORDER.index("ledgerx_mobile") == boot.DEFAULT_ORDER.index("ledgerx_qr") + 1
