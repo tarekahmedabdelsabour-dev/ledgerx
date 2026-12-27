@@ -5,25 +5,25 @@
 
 :root,
 [data-theme="light"] {
-	--lx-navy-950: #071a3a;
-	--lx-navy-900: #0b2a5b;
-	--lx-teal-50: #f0fdfa;
-	--lx-teal-200: #99f6e4;
-	--lx-teal-500: #14b8a6;
-	--lx-teal-600: #0d9488;
-	--lx-teal-700: #0f766e;
-	--lx-teal-800: #115e59;
-	--lx-gold-500: #f5a524;
+	--lx-plum-950: #240b22;
+	--lx-plum-900: #4a1d49;
+	--lx-purple-50: #fbf3fa;
+	--lx-purple-200: #e6c7e2;
+	--lx-purple-500: #a24aa6;
+	--lx-purple-600: #7f2a80;
+	--lx-purple-700: #671c60;
+	--lx-purple-800: #52184c;
+	--lx-gold-500: #d4a94f;
 
 	--lx-font: "InterVariable", "Inter", "Cairo", "Tajawal", "Segoe UI", "Tahoma", "Noto Sans Arabic",
 		"Arial", sans-serif;
 	--font-stack: var(--lx-font);
 
-	--btn-primary: var(--lx-teal-700);
-	--primary-color: var(--lx-teal-700);
-	--border-primary: var(--lx-teal-600);
-	--ink-blue-link: var(--lx-teal-700);
-	--heading-color: var(--lx-navy-950);
+	--btn-primary: var(--lx-purple-700);
+	--primary-color: var(--lx-purple-700);
+	--border-primary: var(--lx-purple-600);
+	--ink-blue-link: var(--lx-purple-700);
+	--heading-color: var(--lx-plum-950);
 	--radius-md: 10px;
 	--radius-lg: 14px;
 }
@@ -36,9 +36,9 @@ body:has(.for-email-login),
 body:has(.for-login-with-email-link),
 body:has(.for-reset-password) {
 	background:
-		radial-gradient(1100px 600px at 100% -10%, rgba(20, 184, 166, 0.18), transparent 60%),
-		radial-gradient(900px 520px at -10% 110%, rgba(11, 42, 91, 0.16), transparent 60%),
-		linear-gradient(180deg, #f6fafb 0%, #eaf2f5 100%);
+		radial-gradient(1100px 600px at 100% -10%, rgba(154, 63, 159, 0.18), transparent 60%),
+		radial-gradient(900px 520px at -10% 110%, rgba(58, 18, 55, 0.16), transparent 60%),
+		linear-gradient(180deg, #fbf7fb 0%, #f3eaf2 100%);
 	background-attachment: fixed;
 }
 
@@ -49,8 +49,8 @@ body:has(.for-reset-password) {
 .for-login-with-email-link .page-card,
 .for-reset-password .page-card {
 	background: #ffffff;
-	border: 1px solid #dde7eb;
-	box-shadow: 0 18px 50px -18px rgba(11, 42, 91, 0.28);
+	border: 1px solid #e8dce7;
+	box-shadow: 0 18px 50px -18px rgba(58, 18, 55, 0.28);
 }
 
 /* The logo is a wide wordmark: fix the height and let the width follow. */
@@ -64,24 +64,24 @@ body:has(.for-reset-password) {
 
 .page-card .btn-primary,
 .page-card .btn.btn-primary {
-	background-color: var(--lx-teal-700);
-	border-color: var(--lx-teal-700);
+	background-color: var(--lx-purple-700);
+	border-color: var(--lx-purple-700);
 	color: #ffffff;
 }
 
 .page-card .btn-primary:hover,
 .page-card .btn.btn-primary:hover {
-	background-color: var(--lx-teal-800);
-	border-color: var(--lx-teal-800);
+	background-color: var(--lx-purple-800);
+	border-color: var(--lx-purple-800);
 }
 
 .page-card .form-control:focus {
-	border-color: var(--lx-teal-600);
-	box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.22);
+	border-color: var(--lx-purple-600);
+	box-shadow: 0 0 0 3px rgba(154, 63, 159, 0.22);
 }
 
 .page-card a {
-	color: var(--lx-teal-700);
+	color: var(--lx-purple-700);
 }
 
 /* ---------- Arabic / RTL ---------- */

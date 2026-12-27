@@ -65,10 +65,10 @@ def tile(word, xcol, opacity):
     return f"""<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{TILE_W}" height="{TILE_H}" viewBox="0 0 {TILE_W} {TILE_H}">
   <defs>
     <linearGradient id="bg" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#0B2A5B"/><stop offset="0.55" stop-color="#0B5E78"/><stop offset="1" stop-color="#14B8A6"/>
+      <stop offset="0" stop-color="#4a1d49"/><stop offset="0.55" stop-color="#671c60"/><stop offset="1" stop-color="#a24aa6"/>
     </linearGradient>
     <linearGradient id="gold" x1="30" y1="22" x2="47" y2="40" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#FFD166"/><stop offset="1" stop-color="#F5A524"/>
+      <stop offset="0" stop-color="#f1dda6"/><stop offset="1" stop-color="#d4a94f"/>
     </linearGradient>
     <g id="lx">
       {MARK}
@@ -84,9 +84,9 @@ def tile(word, xcol, opacity):
 
 
 # Gold on white is weak, so the light/print tiles use a deeper gold for the X.
-light = tile("#0B2A5B", "#E39A0B", 0.09)
-dark = tile("#FFFFFF", "#FFD166", 0.09)
-print_tile = tile("#0B2A5B", "#E39A0B", 0.13)
+light = tile("#4a1d49", "#b8893a", 0.09)
+dark = tile("#FFFFFF", "#f1dda6", 0.09)
+print_tile = tile("#4a1d49", "#b8893a", 0.13)
 
 open(f"{APP}/public/images/ledgerx-watermark.svg", "w").write(light)
 open(f"{APP}/public/images/ledgerx-watermark-dark.svg", "w").write(dark)

@@ -6,26 +6,26 @@
  * This file loads after Frappe/ERPNext's bundles, so equal-specificity rules win.
  *
  * Palette
- *   navy  #071A3A / #0B2A5B   identity, headings, dark mode surfaces
- *   teal  #0F766E / #14B8A6   primary actions, links, focus, selection
- *   gold  #F5A524 / #FFD166   accent (the X in the logo), highlights, warnings of attention
+ *   plum    #240b22 / #4a1d49   identity, headings, dark mode surfaces
+ *   purple  #671c60 / #9a3f9f   primary actions, links, focus, selection
+ *   gold    #d4a94f / #f1dda6   champagne accent (the X in the logo), highlights
  */
 
 :root,
 [data-theme="light"] {
 	/* ---- LedgerX palette ---- */
-	--lx-navy-950: #071a3a;
-	--lx-navy-900: #0b2a5b;
-	--lx-teal-50: #f0fdfa;
-	--lx-teal-100: #ccfbf1;
-	--lx-teal-200: #99f6e4;
-	--lx-teal-500: #14b8a6;
-	--lx-teal-600: #0d9488;
-	--lx-teal-700: #0f766e;
-	--lx-teal-800: #115e59;
-	--lx-gold-400: #ffd166;
-	--lx-gold-500: #f5a524;
-	--lx-gold-50: #fff8e6;
+	--lx-plum-950: #240b22;
+	--lx-plum-900: #4a1d49;
+	--lx-purple-50: #fbf3fa;
+	--lx-purple-100: #f3e3f1;
+	--lx-purple-200: #e6c7e2;
+	--lx-purple-500: #9a3f9f;
+	--lx-purple-600: #7f2a80;
+	--lx-purple-700: #671c60;
+	--lx-purple-800: #52184c;
+	--lx-gold-400: #f1dda6;
+	--lx-gold-500: #d4a94f;
+	--lx-gold-50: #fbf5e4;
 
 	/* Latin first (Inter is bundled with Frappe), Arabic-capable fonts right after it so
 	   Arabic text never falls through to a generic fallback. */
@@ -34,27 +34,27 @@
 	--font-stack: var(--lx-font);
 
 	/* ---- Primary action + links ---- */
-	--btn-primary: var(--lx-teal-700);
-	--primary-color: var(--lx-teal-700);
-	--border-primary: var(--lx-teal-600);
-	--ink-blue-link: var(--lx-teal-700);
+	--btn-primary: var(--lx-purple-700);
+	--primary-color: var(--lx-purple-700);
+	--border-primary: var(--lx-purple-600);
+	--ink-blue-link: var(--lx-purple-700);
 
 	/* ---- Surfaces: a faint cool tint instead of neutral grey ---- */
-	--surface-sidebar: #f3f8fa;
-	--navbar-bg: #f3f8fa;
-	--sidebar-select-color: var(--lx-teal-100);
-	--highlight-color: var(--lx-teal-50);
-	--subtle-accent: #f6fafb;
-	--control-bg: #eef4f6;
-	--control-bg-on-gray: #e4edf0;
-	--border-color: #dde7eb;
-	--dark-border-color: #c8d6dc;
+	--surface-sidebar: #f8f2f8;
+	--navbar-bg: #f8f2f8;
+	--sidebar-select-color: var(--lx-purple-100);
+	--highlight-color: var(--lx-purple-50);
+	--subtle-accent: #fbf7fb;
+	--control-bg: #f3ebf3;
+	--control-bg-on-gray: #ebdfea;
+	--border-color: #e8dce7;
+	--dark-border-color: #d6c4d4;
 
 	/* ---- Text ---- */
-	--heading-color: var(--lx-navy-950);
-	--text-color: #1b2b3f;
-	--text-muted: #4b5f75;
-	--text-light: #6b7f93;
+	--heading-color: var(--lx-plum-950);
+	--text-color: #2a1a2b;
+	--text-muted: #5e4a5f;
+	--text-light: #86738a;
 
 	/* ---- Radius: slightly rounder, in line with the logo's rounded tile.
 	   Overriding the canonical --radius-* scale also updates the legacy --border-radius-* aliases. ---- */
@@ -64,24 +64,24 @@
 
 [data-theme="dark"],
 .dark {
-	--btn-primary: var(--lx-teal-500);
-	--primary-color: var(--lx-teal-500);
-	--border-primary: var(--lx-teal-500);
-	--ink-blue-link: var(--lx-teal-200);
+	--btn-primary: #c07cc2;
+	--primary-color: #c07cc2;
+	--border-primary: #c07cc2;
+	--ink-blue-link: #d9a8db;
 
-	--surface-sidebar: #0a1a33;
-	--navbar-bg: #0a1a33;
-	--sidebar-select-color: #12335a;
-	--highlight-color: #0f2a4a;
-	--border-color: #1d3557;
-	--dark-border-color: #2a4a73;
-	--heading-color: #f4f8fb;
-	--text-color: #d6e2ee;
-	--text-muted: #9db3c8;
-	--text-light: #7f97ae;
+	--surface-sidebar: #1c0d1b;
+	--navbar-bg: #1c0d1b;
+	--sidebar-select-color: #3a1237;
+	--highlight-color: #2b1429;
+	--border-color: #3d2a3c;
+	--dark-border-color: #5a3f59;
+	--heading-color: #fbf4fa;
+	--text-color: #e6d6e4;
+	--text-muted: #bfa5bc;
+	--text-light: #a08a9d;
 }
 
-/* ---------- Primary button: keep text legible on teal ---------- */
+/* ---------- Primary button: keep text legible on purple ---------- */
 .btn.btn-primary,
 .btn.btn-primary:hover,
 .btn.btn-primary:focus {
@@ -89,17 +89,17 @@
 }
 
 .btn.btn-primary:hover {
-	background-color: var(--lx-teal-800);
+	background-color: var(--lx-purple-800);
 }
 
 [data-theme="dark"] .btn.btn-primary,
 .dark .btn.btn-primary {
-	color: var(--lx-navy-950);
+	color: var(--lx-plum-950);
 }
 
 [data-theme="dark"] .btn.btn-primary:hover,
 .dark .btn.btn-primary:hover {
-	background-color: var(--lx-teal-200);
+	background-color: var(--lx-purple-200);
 }
 
 /* ---------- Focus rings ---------- */
@@ -108,13 +108,13 @@
 .frappe-control input:focus,
 .frappe-control textarea:focus,
 .frappe-control select:focus {
-	border-color: var(--lx-teal-600);
-	box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.22);
+	border-color: var(--lx-purple-600);
+	box-shadow: 0 0 0 3px rgba(154, 63, 159, 0.22);
 	outline: none;
 }
 
 :focus-visible {
-	outline-color: var(--lx-teal-600);
+	outline-color: var(--lx-purple-600);
 }
 
 /* ---------- Brand logo in the navbar / sidebar header: never stretch the wordmark ---------- */
@@ -128,10 +128,10 @@
 	object-fit: contain;
 }
 
-/* ---------- Text selection uses the brand teal ---------- */
+/* ---------- Text selection uses the brand purple ---------- */
 ::selection {
-	background: var(--lx-teal-200);
-	color: var(--lx-navy-950);
+	background: var(--lx-purple-200);
+	color: var(--lx-plum-950);
 }
 
 /* ---------- Watermark: LedgerX logo + name in the page background ----------
@@ -173,11 +173,11 @@ body::before {
 
 /* ---------- Scrollbars ---------- */
 * {
-	scrollbar-color: #b8cad3 transparent;
+	scrollbar-color: #cdb6ca transparent;
 }
 
 [data-theme="dark"] * {
-	scrollbar-color: #2a4a73 transparent;
+	scrollbar-color: #5a3f59 transparent;
 }
 
 /* ---------- Arabic / RTL ---------- */

@@ -11,13 +11,13 @@ OUT = sys.argv[1]
 
 MARK_DEFS = """<defs>
     <linearGradient id="lx-bg" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#0B2A5B"/>
-      <stop offset="0.55" stop-color="#0B5E78"/>
-      <stop offset="1" stop-color="#14B8A6"/>
+      <stop offset="0" stop-color="#4a1d49"/>
+      <stop offset="0.55" stop-color="#671c60"/>
+      <stop offset="1" stop-color="#a24aa6"/>
     </linearGradient>
     <linearGradient id="lx-gold" x1="30" y1="22" x2="47" y2="40" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#FFD166"/>
-      <stop offset="1" stop-color="#F5A524"/>
+      <stop offset="0" stop-color="#f1dda6"/>
+      <stop offset="1" stop-color="#d4a94f"/>
     </linearGradient>
   </defs>"""
 
@@ -73,8 +73,8 @@ def logo(color_word, color_x, bg=None):
 """
 
 
-open(f"{OUT}/ledgerx-logo.svg", "w").write(logo("#0B2A5B", "#F5A524"))
-open(f"{OUT}/ledgerx-logo-light.svg", "w").write(logo("#FFFFFF", "#FFD166"))
+open(f"{OUT}/ledgerx-logo.svg", "w").write(logo("#4a1d49", "#d4a94f"))
+open(f"{OUT}/ledgerx-logo-light.svg", "w").write(logo("#FFFFFF", "#f1dda6"))
 
 mark = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="LedgerX">
   {MARK_DEFS}

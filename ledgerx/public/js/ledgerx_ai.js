@@ -42,16 +42,16 @@
 	// ---- styles ---------------------------------------------------------------------------------------------
 	var CSS = [
 		"#lx-ai-fab{position:fixed;bottom:16px;inset-inline-end:16px;z-index:10000;width:52px;height:52px;border-radius:50%;border:0;cursor:pointer;padding:0;",
-		"background:linear-gradient(135deg,#0B2A5B,#0F766E);box-shadow:0 6px 18px rgba(7,26,58,.35);display:flex;align-items:center;justify-content:center}",
-		"#lx-ai-fab:focus-visible{outline:3px solid #14B8A6;outline-offset:2px}",
+		"background:linear-gradient(135deg,#4a1d49,#671c60);box-shadow:0 6px 18px rgba(36,11,34,.35);display:flex;align-items:center;justify-content:center}",
+		"#lx-ai-fab:focus-visible{outline:3px solid #a24aa6;outline-offset:2px}",
 		"#lx-ai-fab.lx-up{bottom:64px}",
-		"#lx-ai{--bg:#fff;--fg:#0f172a;--mut:#64748b;--line:#e2e8f0;--soft:#f1f5f9;--me:#0F766E;--mefg:#fff;position:fixed;bottom:80px;inset-inline-end:16px;z-index:10001;width:min(440px,calc(100vw - 24px));height:min(640px,calc(100vh - 110px));",
+		"#lx-ai{--bg:#fff;--fg:#0f172a;--mut:#64748b;--line:#e2e8f0;--soft:#f1f5f9;--me:#671c60;--mefg:#fff;position:fixed;bottom:80px;inset-inline-end:16px;z-index:10001;width:min(440px,calc(100vw - 24px));height:min(640px,calc(100vh - 110px));",
 		"background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.28);display:none;flex-direction:column;overflow:hidden;font:14px/1.55 system-ui,Tahoma,sans-serif}",
 		"#lx-ai.lx-up{bottom:128px;height:min(640px,calc(100vh - 150px))}",
 		"#lx-ai.on{display:flex}",
 		"@media (prefers-color-scheme:dark){#lx-ai{--bg:#0f1b33;--fg:#e5edf8;--mut:#94a3b8;--line:#1e3358;--soft:#16264a}}",
 		"[data-theme=dark] #lx-ai{--bg:#0f1b33;--fg:#e5edf8;--mut:#94a3b8;--line:#1e3358;--soft:#16264a}",
-		".lx-ai-h{display:flex;align-items:center;gap:8px;padding:10px 14px;background:linear-gradient(135deg,#0B2A5B,#0F766E);color:#fff;font-weight:600}",
+		".lx-ai-h{display:flex;align-items:center;gap:8px;padding:10px 14px;background:linear-gradient(135deg,#4a1d49,#671c60);color:#fff;font-weight:600}",
 		".lx-ai-h span{flex:1}.lx-ai-h button{background:transparent;border:0;color:#fff;cursor:pointer;font-size:13px;opacity:.85;padding:4px 6px;border-radius:6px}",
 		".lx-ai-h button:hover{opacity:1;background:rgba(255,255,255,.15)}",
 		".lx-ai-b{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:10px}",
@@ -66,17 +66,17 @@
 		".lx-t td.n{text-align:end;font-variant-numeric:tabular-nums}.lx-t .cut{padding:4px 10px;color:var(--mut);font-size:12px}",
 		".lx-ch{padding:8px 10px;border-bottom:1px solid var(--line)}.lx-ch svg{width:100%;height:auto;display:block}",
 		".lx-s{display:flex;flex-wrap:wrap;gap:6px}.lx-s button{border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:999px;padding:5px 11px;font-size:12.5px;cursor:pointer}",
-		".lx-s button:hover{border-color:#14B8A6}",
+		".lx-s button:hover{border-color:#a24aa6}",
 		".lx-ai-f{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line);align-items:flex-end}",
 		".lx-ai-f textarea{flex:1;resize:none;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg);color:var(--fg);font:inherit;max-height:110px;min-height:38px}",
-		".lx-ai-f textarea:focus{outline:2px solid #14B8A6;border-color:transparent}",
+		".lx-ai-f textarea:focus{outline:2px solid #a24aa6;border-color:transparent}",
 		".lx-ai-f button{background:var(--me);color:#fff;border:0;border-radius:10px;padding:0 14px;height:38px;cursor:pointer;font-weight:600}.lx-ai-f button:disabled{opacity:.5;cursor:default}",
 		".lx-dots{display:inline-flex;gap:4px}.lx-dots i{width:6px;height:6px;border-radius:50%;background:var(--mut);animation:lxd 1s infinite}.lx-dots i:nth-child(2){animation-delay:.15s}.lx-dots i:nth-child(3){animation-delay:.3s}",
 		"@keyframes lxd{0%,80%,100%{opacity:.25}40%{opacity:1}}@media (prefers-reduced-motion:reduce){.lx-dots i{animation:none}}",
 		"@media print{#lx-ai,#lx-ai-fab{display:none}}"
 	].join("");
 
-	var ICON = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2l1.9 5.6L19.5 9.5l-5.6 1.9L12 17l-1.9-5.6L4.5 9.5l5.6-1.9L12 2z" fill="#fff"/><path d="M19 15l.9 2.6 2.6.9-2.6.9L19 22l-.9-2.6-2.6-.9 2.6-.9L19 15z" fill="#99f6e4"/></svg>';
+	var ICON = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2l1.9 5.6L19.5 9.5l-5.6 1.9L12 17l-1.9-5.6L4.5 9.5l5.6-1.9L12 2z" fill="#fff"/><path d="M19 15l.9 2.6 2.6.9-2.6.9L19 22l-.9-2.6-2.6-.9 2.6-.9L19 15z" fill="#e6c7e2"/></svg>';
 
 	// ---- text -----------------------------------------------------------------------------------------------
 	function inline(s) { return esc(s).replace(/`([^`]+)`/g, "<code>$1</code>").replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>"); }
@@ -95,7 +95,7 @@
 	}
 
 	// ---- chart ----------------------------------------------------------------------------------------------
-	var COLORS = ["#0F766E", "#0B2A5B", "#14B8A6", "#6366F1", "#F59E0B", "#E11D48", "#64748B", "#84CC16"];
+	var COLORS = ["#671c60", "#4a1d49", "#a24aa6", "#6366F1", "#F59E0B", "#E11D48", "#64748B", "#84CC16"];
 	function chart(block) {
 		var c = block.chart; if (!c) return null;
 		var rows = block.rows.slice(0, c.type === "pie" ? 8 : 24), labels = rows.map(function (r) { return String(r[c.label]); }), vals = rows.map(function (r) { return Number(r[c.values]) || 0; });
@@ -242,7 +242,7 @@
 		body.textContent = "";
 		addMsg("assistant", T("المساعد لسه مش متفعّل. افتح الإعدادات، الصق مفتاح Claude API، علّم «Enabled» واحفظ. الأيقونة دي بتظهر لك إنت بس (كمدير) لحد ما يتفعّل.", "The assistant is not switched on yet. Open the settings, paste your Claude API key, tick Enabled and save. Only administrators see this icon until it is on."));
 		var a = el("a", null, T("فتح إعدادات المساعد", "Open assistant settings")); a.href = "/desk/ledgerx-ai-settings";
-		a.style.cssText = "align-self:flex-start;background:#0F766E;color:#fff;padding:8px 14px;border-radius:10px;text-decoration:none;font-weight:600";
+		a.style.cssText = "align-self:flex-start;background:#671c60;color:#fff;padding:8px 14px;border-radius:10px;text-decoration:none;font-weight:600";
 		body.appendChild(a);
 		input.disabled = true; send.disabled = true;
 		input.placeholder = T("فعّل المساعد الأول", "Switch the assistant on first");

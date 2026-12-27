@@ -1,5 +1,5 @@
-:root{--bg:#fff;--fg:#1c2733;--mut:#5f6f7f;--line:#e3e9ef;--card:#f6f9fb;--pri:#0B5E78;--acc:#14B8A6;--gold:#F5A524;--code:#eef3f7;--hl:#fff3cd}
-:root[data-theme=dark]{--bg:#0f1720;--fg:#e3eaf1;--mut:#93a3b3;--line:#233140;--card:#162231;--pri:#4cc3d9;--acc:#2dd4bf;--code:#1a2838;--hl:#4a3d10}
+:root{--bg:#fff;--fg:#1c2733;--mut:#5f6f7f;--line:#e3e9ef;--card:#f6f9fb;--pri:#671c60;--acc:#a24aa6;--gold:#d4a94f;--code:#eef3f7;--hl:#fff3cd}
+:root[data-theme=dark]{--bg:#0f1720;--fg:#e3eaf1;--mut:#93a3b3;--line:#233140;--card:#162231;--pri:#d9a8db;--acc:#c07cc2;--code:#1a2838;--hl:#4a3d10}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:76px}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.85 "Segoe UI",Tahoma,"Noto Naskh Arabic",system-ui,sans-serif}
 a{color:var(--pri)}
