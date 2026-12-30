@@ -63,3 +63,13 @@ def test_mobile_app_has_its_icon_mapping_and_place_in_the_order():
 	assert svg.startswith("<svg") and 'aria-label="Mobile Apps"' in svg
 	assert "ledgerx_mobile" in boot.DEFAULT_ORDER
 	assert boot.DEFAULT_ORDER.index("ledgerx_mobile") == boot.DEFAULT_ORDER.index("ledgerx_qr") + 1
+
+
+def test_restaurant_tile_has_its_own_icon_and_a_place_after_the_laundry():
+	import os
+	root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+	assert '"ledgerx_restaurant": "restaurant"' in open(os.path.join(root, "boot.py"), encoding="utf-8").read()
+	svg = open(os.path.join(root, "public", "images", "apps", "restaurant.svg"), encoding="utf-8").read()
+	assert svg.startswith("<svg") and 'aria-label="Restaurants"' in svg
+	assert "ledgerx_restaurant" in boot.DEFAULT_ORDER
+	assert boot.DEFAULT_ORDER.index("ledgerx_restaurant") == boot.DEFAULT_ORDER.index("ledgerx_laundry") + 1
